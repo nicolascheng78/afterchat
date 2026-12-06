@@ -203,7 +203,7 @@ const wheels={month:$("wheelMonth"),day:$("wheelDay"),year:$("wheelYear")};
 const getRange=(lo,hi)=>Array.from({length:Math.max(0,hi-lo+1)},(_,i)=>i+lo);
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const dims=["year","month","day"];
-let bounds=null, picked=null, wheelSync=0;
+let bounds=null, picked=null;
 function dateBounds(){
   let first=Infinity,last=-Infinity;
   for(const r of rows){if(!r.name)continue;const d=rowDate(r);if(d){const stamp=d.getTime();first=Math.min(first,stamp);last=Math.max(last,stamp);}}
@@ -228,56 +228,73 @@ function clampPick(proposed,range){
 }
 function rowHeight(col){return col.firstElementChild?.offsetHeight||34;}
 function wheelPaint(col){
-  const h=rowHeight(col), index=col.scrollTop/h, active=clamp(Math.round(index),0,col.children.length-1);
-  Array.from(col.children).forEach((el,i)=>{
-    const delta=clamp(i-index,-3,3), distance=Math.abs(delta);
-    el.style.setProperty("--wheel-tilt",(-delta*23)+"deg");
-    el.style.setProperty("--wheel-scale",String(1-distance*.10));
-    el.style.setProperty("--wheel-alpha",String(1-distance*.21));
-    el.setAttribute("aria-selected",String(i===active));
-  });
-  if(col.children[active])col.setAttribute("aria-activedescendant",col.children[active].id);
+  const h=rowHeight(col), center=col.scrollTop/h, active=clamp(Math.round(center),0,col.children.length-1);
+  const lo=Math.max(0,active-4), hi=Math.min(col.children.length-1,active+4);
+  for(let i=lo;i<=hi;i++){
+    const el=col.children[i], delta=clamp(i-center,-3,3), distance=Math.abs(delta);
+    el.style.setProperty("--wheel-tilt",(-delta*20)+"deg");
+    el.style.setProperty("--wheel-scale",String(1-distance*.085));
+    el.style.setProperty("--wheel-alpha",String(1-distance*.19));
+  }
+  if(col.active!==active&&col.children[active]){
+    col.children[col.active]?.setAttribute("aria-selected","false");
+    col.children[active].setAttribute("aria-selected","true");
+    col.setAttribute("aria-activedescendant",col.children[active].id);
+    col.active=active;
+  }
 }
-function renderWheels(){
+function renderWheels(source=null){
   if(!bounds||!picked)return;
-  const ticket=++wheelSync;
   for(const kind of dims){
-    const col=wheels[kind], values=wheelValues(kind,picked,bounds);
-    if(col.values?.join()!==values.join()){
-      col.values=values;
+    const col=wheels[kind], values=wheelValues(kind,picked,bounds), sig=values.join();
+    const changed=col.signature!==sig;
+    if(changed){
+      col.signature=sig;col.values=values;col.active=-1;
       col.replaceChildren(...values.map(value=>{
         const item=make("div","wheel-option");item.id="date-"+kind+"-"+value;
-        item.setAttribute("role","option");
+        item.setAttribute("role","option");item.setAttribute("aria-selected","false");
         item.append(make("span","",kind==="month"?monthLabels[value-1]:String(value)));
-        item.onclick=()=>selectWheel(kind,value);
+        item.onclick=()=>{
+          const offset=col.values.indexOf(value)*rowHeight(col);
+          col.scrollTo({top:offset,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+          if(matchMedia("(prefers-reduced-motion: reduce)").matches)selectWheel(kind,value,true);
+        };
         return item;
       }));
     }
-    col.scrollTop=values.indexOf(picked[kind])*rowHeight(col);wheelPaint(col);
+    if(kind!==source||changed){
+      const offset=values.indexOf(picked[kind])*rowHeight(col);
+      if(Math.abs(col.scrollTop-offset)>1){
+        clearTimeout(col.settle);
+        col.target=offset;
+        col.scrollTop=offset;
+      }
+    }
+    wheelPaint(col);
   }
-  requestAnimationFrame(()=>{if(ticket!==wheelSync||!$("dateSheet").open)return;for(const kind of dims)wheelPaint(wheels[kind]);});
 }
-function selectWheel(kind,value){
+function selectWheel(kind,value,positioned=false){
   if(!bounds||!Number.isFinite(value))return;
   const newPick=clampPick({...picked,[kind]:value},bounds);
   if(dims.every(key=>newPick[key]===picked[key]))return;
-  picked=newPick;renderWheels();
+  picked=newPick;renderWheels(positioned?kind:null);
 }
 for(const kind of dims){
   const col=wheels[kind];
-  let settle;
   col.addEventListener("scroll",()=>{
     if(!$("dateSheet").open||!col.values)return;
-    wheelPaint(col);clearTimeout(settle);
-    settle=setTimeout(()=>{
+    if(!col.frame)col.frame=requestAnimationFrame(()=>{col.frame=0;wheelPaint(col);});
+    if(col.target!==undefined&&Math.abs(col.scrollTop-col.target)<1){col.target=undefined;return;}
+    col.target=undefined;clearTimeout(col.settle);
+    col.settle=setTimeout(()=>{
       if(!$("dateSheet").open)return;
       const i=clamp(Math.round(col.scrollTop/rowHeight(col)),0,col.values.length-1);
-      selectWheel(kind,col.values[i]);
-    },115);
+      selectWheel(kind,col.values[i],true);
+    },170);
   },{passive:true});
   col.addEventListener("keydown",event=>{
     if(!picked||!col.values||!["ArrowUp","ArrowDown","Home","End","PageUp","PageDown"].includes(event.key))return;
-    event.preventDefault();
+    event.preventDefault();clearTimeout(col.settle);
     const i=col.values.indexOf(picked[kind]), last=col.values.length-1;
     const j=event.key==="Home"?0:event.key==="End"?last:clamp(i+({ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5}[event.key]||0),0,last);
     selectWheel(kind,col.values[j]);
@@ -309,24 +326,20 @@ function show(raw, files, name, person){
   clearSearch();limit=page;viewEnd=rows.length;$("reader").hidden=false;$("welcome").hidden=true;firstChoosing=!person;setPanel("controls","options",!person);setSearch(false);
   if(firstChoosing){$("details").showModal();$("person").focus();}
 }
-$("file").addEventListener("change",async e=>{
-  const f=e.target.files[0];if(!f)return;
-  const token=++run;$("status").textContent="Opening on this device…";
-  try{
-    const files=ext(f.name)==="zip"?await zip(f):new Map();
-    let chat=f;
-    if(ext(f.name)==="zip"){
-      let entry=files.get("_chat.txt");
-      if(!entry){const txt=[...files].filter(([name])=>ext(name)==="txt");entry=txt.find(([name])=>/^whatsapp chat/i.test(name))?.[1]||(txt.length===1?txt[0][1]:null);}
-      if(!entry)throw new Error("No chat TXT found in the ZIP. Export one WhatsApp conversation at a time.");
-      chat=await entry.read(20*mb);
-    }
-    if(chat.size>20*mb)throw new Error("This text export is too large. The text limit is 20 MB.");
-    const raw=await chat.text();
-    if(token===run){show(raw,files,f.name);$("status").textContent="";}
-  }catch(e){if(token===run)$("status").textContent=e.message;}
-  finally{$("file").value="";}
-});
+async function openArchive(blob,name,person,order){
+  const files=ext(name)==="zip"?await zip(blob):new Map();
+  let chat=blob;
+  if(ext(name)==="zip"){
+    let entry=files.get("_chat.txt");
+    if(!entry){const txt=[...files].filter(([name])=>ext(name)==="txt");entry=txt.find(([name])=>/^whatsapp chat/i.test(name))?.[1]||(txt.length===1?txt[0][1]:null);}
+    if(!entry)throw new Error("No chat TXT found in the ZIP. Export one WhatsApp conversation at a time.");
+    chat=await entry.read(20*mb);
+  }
+  if(chat.size>20*mb)throw new Error("This text export is too large. The text limit is 20 MB.");
+  const raw=await chat.text();
+  show(raw,files,name,person);
+  if(order==="dmy"||order==="mdy"){$("dateOrder").value=order;render("same");}
+}
 $("demo").onclick=()=>{
   ++run;$("status").textContent="";
   show("[24/11/2026, 17:50:10] Papi: Udah makan belum?\n[24/11/2026, 17:51:30] Aku: Belum, baru pulang kelas 😅\n[24/11/2026, 17:53:00] Papi: Jangan lupa makan ya.\n[24/11/2026, 17:54:14] Aku: Iya Pi. Nanti aku telpon.\n[25/11/2026, 08:10:00] Papi: Semangat kuliahnya hari ini!",new Map(),"Demo chat","Aku");
@@ -334,7 +347,7 @@ $("demo").onclick=()=>{
 $("close").onclick=()=>{
   if(document.fullscreenElement=== $("reader"))document.exitFullscreen?.().catch(()=>{});
   setFocus(false);
-  for(const id of ["details","dateSheet"])if($(id).open)$(id).close();
+  for(const id of ["details","dateSheet","installSheet"])if($(id).open)$(id).close();
   ++run;rows=[];names=[];messageCount=0;fileTitle="";archive=new Map();observer?.disconnect();urls.forEach(URL.revokeObjectURL);urls=[];
   $("messages").replaceChildren();$("person").replaceChildren();$("search").value="";$("title").textContent="";$("count").textContent="";$("status").textContent="";$("reader").hidden=true;$("welcome").hidden=false;$("file").focus();
 };
@@ -375,7 +388,11 @@ $("latest").onclick=()=>{limit=page;viewEnd=rows.length;render();};
 $("appearance").onchange=()=>$("reader").dataset.theme=$("appearance").value;
 $("prevMatch").onclick=()=>moveMatch(-1);
 $("nextMatch").onclick=()=>moveMatch(1);
+const phoneSafari=/iPhone|iPod/.test(navigator.userAgent), standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(phoneSafari&&standalone)$("fullscreen").hidden=true;
+$("installClose").onclick=()=>$("installSheet").close();
 $("fullscreen").onclick=()=>{
+  if(phoneSafari&&!standalone){$("installSheet").showModal();return;}
   if(document.body.classList.contains("focused")){
     setFocus(false);
     if(document.fullscreenElement===$("reader"))document.exitFullscreen?.().catch(()=>{});
@@ -391,7 +408,7 @@ document.addEventListener("fullscreenchange",()=>{
   else if(nativeFull){nativeFull=false;setFocus(false);}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key!=="Escape"||$("reader").hidden||$("details").open||$("dateSheet").open)return;
+  if(e.key!=="Escape"||$("reader").hidden||$("details").open||$("dateSheet").open||$("installSheet").open)return;
   if(!$("findbar").hidden){$("cancelSearch").click();return;}
   if(!document.fullscreenElement&&document.body.classList.contains("focused"))setFocus(false);
 });

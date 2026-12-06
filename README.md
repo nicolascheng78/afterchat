@@ -1,10 +1,10 @@
 # Afterchat
-A private, read-only viewer for exported WhatsApp conversations. It does not restore to WhatsApp. First version: one conversation at a time, sender perspective, search, inline photos, and on-demand saved/playable attachments. No uploads, accounts, browser storage, or external dependencies. Closing the chat clears the loaded messages; keep the original ZIP somewhere safe. Archive and attachments stay on the device. GitHub Pages sees normal page visits, not chat content.
+A private, read-only viewer for exported WhatsApp conversations. It does not restore to WhatsApp. First version: one conversation at a time, sender perspective, search, inline photos, and on-demand saved/playable attachments. No uploads, accounts, or external dependencies. If Remember is checked, one archive and its view settings are stored in IndexedDB on that device. Close unloads it; Remove deletes the saved copy. Clearing browser data or switching browser profiles may remove or hide the saved copy. Keep the original ZIP somewhere safe. Archive and attachments stay on the device. GitHub Pages sees normal page visits, not chat content.
 
 Serve the folder as a static site. On GitHub Pages: Settings → Pages → Deploy from a branch → main / (root). Do not add real exports to the repository. On current browsers, an extracted TXT works too, but does not include media. Unsupported media can be saved locally. Files use the limits shown in the interface.
 
 ### Full screen on iPhone
-Open a conversation and tap the expand icon beside Search. This fills the web viewport. To remove Safari's address bar as well, add Afterchat to the Home Screen as a web app and launch it from the new icon. Reopen the export from Files in that web app; the archive is not saved between sessions.
+Open a conversation and tap the expand icon beside Search. This fills the web viewport. To remove Safari's address bar as well, add Afterchat to the Home Screen as a web app and launch it from the new icon. Choose the export once inside the Home Screen app if it doesn't share Safari's storage.
 
 ### Liquid Glass view
 Open the contact header to see chat info, search, jump by date, and change appearance. Search highlights matches in the original conversation and navigates between them. The terrace wallpaper is original vector artwork. The interface adapts the look of the reference while remaining a read-only archive.
