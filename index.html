@@ -2,17 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Afterchat">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=7"><script defer src="app.js?v=7"></script><script defer src="polish.js?v=7"></script><link rel="stylesheet" href="studio.css?v=7"><script defer src="studio.js?v=7"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
+<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=7"><script defer src="app.js?v=7"></script><script defer src="polish.js?v=7"></script><link rel="stylesheet" href="studio.css?v=8"><script defer src="studio.js?v=7"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
 <body class="afterchat-studio"><main><header class="site-header shell"><a class="brand" href="./" aria-label="Afterchat home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#b8d5ad"/><path fill="#15251b" d="M18 8.8c5.7 0 10 3.8 10 8.6S23.7 26 18 26c-1.2 0-2.4-.2-3.4-.5l-5.3 2 1.2-4A7.7 7.7 0 0 1 8 17.4c0-4.8 4.3-8.6 10-8.6Z"/><path d="M12.8 17.5h10.4" fill="none" stroke="#b8d5ad" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="17.5" r="2.6" fill="#15251b" stroke="#b8d5ad" stroke-width="1.6"/></svg>Afterchat</a>
-<nav aria-label="Afterchat"><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><a class="nav-open" href="#import-area">Open archive <span aria-hidden="true">↗</span></a></header>
+<nav aria-label="Afterchat"><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><a class="nav-open" href="#import-area">Open archive <svg class="out-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6"/></svg></a></header>
 <section id="welcome">
 <section class="hero shell" aria-labelledby="hero-heading">
 <div class="hero-copy">
 <p class="index-label"><span></span> A PRIVATE WHATSAPP ARCHIVE</p>
 <h1 id="hero-heading">The chats you<br>want to <em>keep.</em></h1>
-<p class="hero-lede">Open a WhatsApp export and read it like a conversation again. Search the little things, jump back years, or just pick up where you left off.</p>
+<p class="hero-lede">Read your WhatsApp export like a conversation again. Find a message, jump back years, or pick up where you left off.</p>
 <div class="saved-panel" id="savedPanel" hidden><div class="saved-meta"><span>ON THIS DEVICE</span><strong id="savedName"></strong></div><button id="openSaved">Open saved chat →</button><button id="removeSaved" aria-label="Remove saved chat">Remove</button></div>
-<div class="actions" id="import-area"><button class="primary open-file" id="pickArchive" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5h-17zM3.5 7.5V5h6l2 2h7v2.5"/></svg>Open a chat export</button><button id="demo" class="demo-button">Try the demo <span aria-hidden="true">↗</span></button></div>
+<div class="actions" id="import-area"><button class="primary open-file" id="pickArchive" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5h-17zM3.5 7.5V5h6l2 2h7v2.5"/></svg>Open a chat export</button><button id="demo" class="demo-button">Try the demo <svg class="out-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6"/></svg></button></div>
 <label class="remember-box"><input id="remember" type="checkbox" checked> Remember on this device</label>
 <p class="file-note">ZIP or TXT <span>·</span> No account <span>·</span> No upload</p>
 </div>
@@ -35,7 +35,7 @@
   <div class="mock-wheel"><div>October <span>23</span> <span>2025</span></div><div>November <span>24</span> <span>2026</span></div><div>December <span>25</span> <span>2027</span></div></div>
 </div>
 <div class="preview-tabs" role="group" aria-label="Preview mode"><button type="button" data-preview-mode="read" aria-pressed="true">Read</button><button type="button" data-preview-mode="search" aria-pressed="false">Search</button><button type="button" data-preview-mode="jump" aria-pressed="false">Jump to date</button></div>
-<div class="spec spec-bottom" aria-hidden="true">FICTIONAL DEMO <span>↗</span></div>
+<div class="spec spec-bottom" aria-hidden="true">FICTIONAL DEMO</div>
 </div>
 </section>
 <section id="how" class="steps shell" aria-labelledby="steps-title" data-reveal>
@@ -74,5 +74,5 @@
 <div id="wheelYear" class="wheel-list" role="listbox" aria-label="Year" tabindex="0"></div>
 </div><p id="dateRange" class="date-range"></p><button id="goDate">Jump to date</button><p id="dateNote" role="status"></p></dialog>
 <dialog id="installSheet" aria-labelledby="installTitle"><div class="sheet-top"><strong id="installTitle">Full screen on iPhone</strong><button id="installClose" class="icon" aria-label="Close full-screen instructions">×</button></div><ol><li>Open Afterchat in Safari.</li><li>Tap <strong>Share → Add to Home Screen</strong>.</li><li>Open Afterchat from the new icon.</li></ol><p>Safari keeps its bars in browser tabs. Your Home Screen app may use separate storage, so choose the ZIP there once.</p></dialog>
-</section><footer class="studio-footer shell"><b>Afterchat</b><span>Independent viewer. Not affiliated with WhatsApp.</span><a href="#import-area">Back to top ↑</a></footer>
+</section><footer class="studio-footer shell"><b>Afterchat</b><span>Independent viewer. Not affiliated with WhatsApp.</span><a href="#import-area">Back to top</a></footer>
 </main></body></html>
