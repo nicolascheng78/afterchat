@@ -350,7 +350,7 @@ async function openArchive(blob,name,person,order,hideOmitted){
 }
 $("demo").onclick=()=>{
   ++run;$("status").textContent="";
-  show("[24/11/2026, 17:50:10] Papi: Udah makan belum?\n[24/11/2026, 17:51:30] Aku: Belum, baru pulang kelas 😅\n[24/11/2026, 17:53:00] Papi: Jangan lupa makan ya.\n[24/11/2026, 17:53:30] Papi: sticker omitted\n[24/11/2026, 17:54:14] Aku: Iya Pi. Nanti aku telpon.\n[25/11/2026, 08:10:00] Papi: Semangat kuliahnya hari ini!",new Map(),"Demo chat","Aku");
+  show("[24/11/2026, 17:50:10] Maya: Coffee tomorrow?\n[24/11/2026, 17:51:30] Alex: Sure, how about 10?\n[24/11/2026, 17:53:00] Maya: Let’s meet at the coffee shop.\n[24/11/2026, 17:53:30] Maya: sticker omitted\n[24/11/2026, 17:54:14] Alex: Sounds good!\n[25/11/2026, 08:10:00] Maya: See you at 10!",new Map(),"Demo chat","Alex");
 };
 $("close").onclick=()=>{
   if(document.fullscreenElement=== $("reader"))document.exitFullscreen?.().catch(()=>{});
