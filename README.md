@@ -1,2 +1,4 @@
-# afterchat
-A local-only viewer for exported WhatsApp chats.
+# Afterchat
+A private, read-only viewer for exported WhatsApp conversations. It does not restore to WhatsApp. First version: one conversation at a time, sender perspective, search, inline photos, and on-demand saved/playable attachments. No uploads, accounts, browser storage, or external dependencies. Closing the chat clears the loaded messages; keep the original ZIP somewhere safe. Archive and attachments stay on the device. GitHub Pages sees normal page visits, not chat content.
+
+Serve the folder as a static site. On GitHub Pages: Settings → Pages → Deploy from a branch → main / (root). Do not add real exports to the repository. On current browsers, an extracted TXT works too, but does not include media. Unsupported media can be saved locally. Files use the limits shown in the interface.

@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Afterchat | Private chat archive</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>
+<main><header><div class="brand"><span aria-hidden="true">◒</span> Afterchat</div><span class="private">● On your device</span></header>
+<section id="welcome"><p class="eyebrow">PRIVATE CHAT ARCHIVE</p><h1>Pick up where<br>you left off.</h1><p>Bring an exported WhatsApp chat back into a familiar conversation view. No account, no upload.</p><div class="actions"><label class="primary" for="file">Open a ZIP or TXT <span>↗</span></label><button id="demo">Try a demo</button></div><small>On WhatsApp, open a conversation, tap the contact name, then choose <strong>Export Chat</strong> and save it to Files.</small></section>
+<input type="file" id="file" accept=".zip,.txt,application/zip,text/plain" hidden>
+<p id="status" role="status"></p>
+<section id="reader" hidden aria-label="Conversation"><div class="bar"><div><h2 id="title"></h2><small id="count"></small></div><button id="close" aria-label="Close chat">Close</button></div>
+<div class="controls"><label>Your messages <select id="person"></select></label><label id="dateLabel">Date order <select id="dateOrder"><option value="dmy">Day first</option><option value="mdy">Month first</option></select></label><label>Find a message <input id="search" type="search" placeholder="Search chat"></label></div>
+<div id="messages" class="messages" tabindex="0" aria-label="Messages"></div></section>
+<footer>Independent viewer. Doesn't restore messages to WhatsApp.</footer></main></body></html>
