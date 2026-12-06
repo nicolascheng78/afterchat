@@ -150,3 +150,6 @@ body:not(.focused) #reader .messages{padding-top:calc(var(--top) + 10px + env(sa
 .wheel-list{scroll-behavior:auto;overscroll-behavior-y:contain}
 .wheel-option span{will-change:transform,opacity}
 @media(prefers-reduced-transparency:reduce){#reader .prism-layer{display:none}#reader.prism-ready :is(.bar,.findbar){background:var(--sheet)}}
+
+#reader .controls .check-setting{display:flex;flex:1 0 100%;align-items:center;gap:8px;min-height:32px;font-size:14px;color:var(--fg)}
+.check-setting input{accent-color:#6ca77b;width:17px;height:17px;margin:0}

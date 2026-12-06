@@ -33,7 +33,7 @@ async function openLocal(blob,name,record=null){
   opening=true;const ticket=++run;archiveStatus("Opening on this device…","notice");
   $("demo").disabled=true;$("openSaved").disabled=true;$("removeSaved").disabled=true;
   try{
-    await openArchive(blob,name,record?.person,record?.order);
+    await openArchive(blob,name,record?.person,record?.order,record?.hideOmitted);
     if(ticket!==run)return false;
     if(record?.theme){
       $("appearance").value=record.theme;$("appearance").onchange();
@@ -48,7 +48,7 @@ $("file").addEventListener("change",async event=>{
   if(!f||opening)return;
   const opened=await openLocal(f,f.name);
   if(opened&&remember){
-    const current={blob:f.slice(),name:f.name,person:$("person").value,order:$("dateOrder").value,theme:$("appearance").value};
+    const current={blob:f.slice(),name:f.name,person:$("person").value,order:$("dateOrder").value,theme:$("appearance").value,hideOmitted:$("hideOmitted").checked};
     activeRecord=current;
     try{
       await archiveStore("put",current);
@@ -73,9 +73,9 @@ $("removeSaved").onclick=async()=>{
 };
 $("demo").addEventListener("click",()=>{activeRecord=null;});
 $("close").addEventListener("click",()=>{activeRecord=null;});
-for(const key of ["person","dateOrder","appearance"])$(key).addEventListener("change",()=>{
+for(const key of ["person","dateOrder","appearance","hideOmitted"])$(key).addEventListener("change",()=>{
   if(!activeRecord)return;
-  Object.assign(activeRecord,{person:$("person").value,order:$("dateOrder").value,theme:$("appearance").value});
+  Object.assign(activeRecord,{person:$("person").value,order:$("dateOrder").value,theme:$("appearance").value,hideOmitted:$("hideOmitted").checked});
   archiveStore("put",activeRecord).catch(()=>archiveStatus("Couldn't save your chat settings on this device."));
 });
 archiveStore("get").then(saved=>{diskRecord=saved?.blob instanceof Blob?saved:null;syncSaved();}).catch(()=>{});

@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id), dec=new TextDecoder(), mb=1024**2, page=240;
-let rows=[], archive=new Map(), urls=[], observer, run=0, limit=page, names=[], fileTitle="", messageCount=0, nativeFull=false;
+let rows=[], allRows=[], archive=new Map(), urls=[], observer, run=0, limit=page, names=[], fileTitle="", messageCount=0, nativeFull=false;
 let viewEnd=0, matchRows=[], matchAt=-1, queryText="", firstChoosing=false;
 const dateFormatter=new Intl.DateTimeFormat("en",{dateStyle:"medium"});
 const base=s=>s.split(/[\\/]/).pop();
@@ -121,6 +121,13 @@ function header(){
   $("avatar").textContent=[...title.trim()].slice(0,1).join("").toUpperCase()||"·";
   $("infoAvatar").textContent=$("avatar").textContent; $("infoName").textContent=title;
 }
+function isOmitted(body){
+  return /^<?\s*(?:media|image|photo|video|audio|sticker|document|gif|voice message|contact) omitted\s*>?$/i.test(body.trim());
+}
+function chooseVisibleRows(){
+  rows=$("hideOmitted").checked?allRows.filter(r=>!isOmitted(r.body)):allRows;
+  messageCount=rows.reduce((n,r)=>n+Boolean(r.name),0);
+}
 function render(mode="bottom"){
   observer?.disconnect();
   for(const u of urls)URL.revokeObjectURL(u);urls=[];
@@ -150,7 +157,7 @@ function render(mode="bottom"){
       if(file.caption){const caption=make("p");highlight(caption,file.caption,i);box.append(caption);}
       box.append(time);
     }else{
-      const omitted=/^(?:<?media omitted>?|(?:image|video|audio|sticker|document|gif) omitted)$/i.test(r.body);
+      const omitted=isOmitted(r.body);
       const body=make("p","has-time"+(omitted?" omitted":""));highlight(body,r.body,i);
       body.append(time);box.append(body);
     }
@@ -161,6 +168,7 @@ function render(mode="bottom"){
     later.onclick=()=>{const currentStart=Math.max(0,viewEnd-limit);viewEnd=Math.min(rows.length,viewEnd+page);limit=viewEnd-currentStart;render("same");};
     frag.append(later);
   }
+  if(!rows.length&&allRows.length)frag.append(make("div","notice","All messages hidden. Turn off Hide omitted media to show them."));
   pane.replaceChildren(frag);
   pane.scrollTop=mode==="earlier"?pane.scrollHeight-old:mode==="same"?previous:pane.scrollHeight;
 }
@@ -206,7 +214,7 @@ const dims=["year","month","day"];
 let bounds=null, picked=null;
 function dateBounds(){
   let first=Infinity,last=-Infinity;
-  for(const r of rows){if(!r.name)continue;const d=rowDate(r);if(d){const stamp=d.getTime();first=Math.min(first,stamp);last=Math.max(last,stamp);}}
+  for(const r of allRows){if(!r.name)continue;const d=rowDate(r);if(d){const stamp=d.getTime();first=Math.min(first,stamp);last=Math.max(last,stamp);}}
   return Number.isFinite(first)?{min:new Date(first),max:new Date(last)}:null;
 }
 function wheelValues(kind,pick,range){
@@ -314,19 +322,19 @@ function showDate(){
   }
   $("dateSheet").showModal();renderWheels();
 }
-function show(raw, files, name, person){
+function show(raw, files, name, person, hideOmitted=false){
   const parsed=parse(raw);if(!parsed.some(r=>r.name))throw new Error("No WhatsApp messages found. Choose the exported ZIP or the chat TXT file.");
-  rows=parsed;archive=files;
-  names=[...new Set(rows.map(r=>r.name).filter(Boolean))];messageCount=rows.reduce((n,r)=>n+Boolean(r.name),0);
+  allRows=parsed;archive=files;$("hideOmitted").checked=hideOmitted===true;chooseVisibleRows();
+  names=[...new Set(allRows.map(r=>r.name).filter(Boolean))];
   $("person").replaceChildren(new Option("Choose your name",""),...names.map(n=>new Option(n,n)));
   $("person").value=person||"";
-  $("dateLabel").hidden=rows.every(r=>r.a.length===4);
-  $("dateOrder").value=rows.some(r=>r.a.length!==4&&+r.b>12)?"mdy":"dmy";
+  $("dateLabel").hidden=allRows.every(r=>r.a.length===4);
+  $("dateOrder").value=allRows.some(r=>r.a.length!==4&&+r.b>12)?"mdy":"dmy";
   fileTitle=name==="Demo chat"?name:name.replace(/\.(zip|txt)$/i,"").replace(/^WhatsApp Chat\s*(?:with\s*|[-–]\s*)?/i,"")||"Conversation";header();
   clearSearch();limit=page;viewEnd=rows.length;$("reader").hidden=false;$("welcome").hidden=true;firstChoosing=!person;setPanel("controls","options",!person);setSearch(false);
   if(firstChoosing){$("details").showModal();$("person").focus();}
 }
-async function openArchive(blob,name,person,order){
+async function openArchive(blob,name,person,order,hideOmitted){
   const files=ext(name)==="zip"?await zip(blob):new Map();
   let chat=blob;
   if(ext(name)==="zip"){
@@ -337,18 +345,18 @@ async function openArchive(blob,name,person,order){
   }
   if(chat.size>20*mb)throw new Error("This text export is too large. The text limit is 20 MB.");
   const raw=await chat.text();
-  show(raw,files,name,person);
+  show(raw,files,name,person,hideOmitted);
   if(order==="dmy"||order==="mdy"){$("dateOrder").value=order;render("same");}
 }
 $("demo").onclick=()=>{
   ++run;$("status").textContent="";
-  show("[24/11/2026, 17:50:10] Papi: Udah makan belum?\n[24/11/2026, 17:51:30] Aku: Belum, baru pulang kelas 😅\n[24/11/2026, 17:53:00] Papi: Jangan lupa makan ya.\n[24/11/2026, 17:54:14] Aku: Iya Pi. Nanti aku telpon.\n[25/11/2026, 08:10:00] Papi: Semangat kuliahnya hari ini!",new Map(),"Demo chat","Aku");
+  show("[24/11/2026, 17:50:10] Papi: Udah makan belum?\n[24/11/2026, 17:51:30] Aku: Belum, baru pulang kelas 😅\n[24/11/2026, 17:53:00] Papi: Jangan lupa makan ya.\n[24/11/2026, 17:53:30] Papi: sticker omitted\n[24/11/2026, 17:54:14] Aku: Iya Pi. Nanti aku telpon.\n[25/11/2026, 08:10:00] Papi: Semangat kuliahnya hari ini!",new Map(),"Demo chat","Aku");
 };
 $("close").onclick=()=>{
   if(document.fullscreenElement=== $("reader"))document.exitFullscreen?.().catch(()=>{});
   setFocus(false);
   for(const id of ["details","dateSheet","installSheet"])if($(id).open)$(id).close();
-  ++run;rows=[];names=[];messageCount=0;fileTitle="";archive=new Map();observer?.disconnect();urls.forEach(URL.revokeObjectURL);urls=[];
+  ++run;rows=[];allRows=[];names=[];messageCount=0;fileTitle="";archive=new Map();observer?.disconnect();urls.forEach(URL.revokeObjectURL);urls=[];
   $("messages").replaceChildren();$("person").replaceChildren();$("search").value="";$("title").textContent="";$("count").textContent="";$("status").textContent="";$("reader").hidden=true;$("welcome").hidden=false;$("file").focus();
 };
 $("person").onchange=()=>{
@@ -383,6 +391,19 @@ $("goDate").onclick=()=>{
   }
   if(next<0){$("dateNote").textContent="There are no messages on or after that date.";return;}
   $("dateSheet").close();setSearch(false);jumpRow(next);
+};
+$("hideOmitted").onchange=()=>{
+  const pane=$("messages"), atBottom=pane.scrollHeight-pane.scrollTop-pane.clientHeight<28;
+  const visible=[...pane.querySelectorAll("[data-row]")].find(el=>el.offsetTop+el.offsetHeight>pane.scrollTop+65);
+  const oldIndex=visible?Number(visible.dataset.row):viewEnd-1, previous=rows[oldIndex], rawIndex=allRows.indexOf(previous);
+  chooseVisibleRows();viewEnd=rows.length;limit=page;
+  if(queryText){$("search").oninput();return;}
+  if(atBottom||rawIndex<0||!rows.length){render();return;}
+  let anchor=rows.indexOf(previous);
+  if(anchor<0){
+    for(let i=rawIndex+1;i<allRows.length;i++)if(!isOmitted(allRows[i].body)){anchor=rows.indexOf(allRows[i]);break;}
+  }
+  if(anchor<0)render();else jumpRow(anchor);
 };
 $("latest").onclick=()=>{limit=page;viewEnd=rows.length;render();};
 $("appearance").onchange=()=>$("reader").dataset.theme=$("appearance").value;
