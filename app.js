@@ -198,11 +198,104 @@ function setSearch(on){
   if(on){matchStatus();$("search").focus();}
   else{clearSearch();render("same");}
 }
+const monthLabels=Array.from({length:12},(_,m)=>new Intl.DateTimeFormat("en",{month:"long"}).format(new Date(2020,m,1)));
+const wheels={month:$("wheelMonth"),day:$("wheelDay"),year:$("wheelYear")};
+const getRange=(lo,hi)=>Array.from({length:Math.max(0,hi-lo+1)},(_,i)=>i+lo);
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const dims=["year","month","day"];
+let bounds=null, picked=null, wheelSync=0;
+function dateBounds(){
+  let first=Infinity,last=-Infinity;
+  for(const r of rows){if(!r.name)continue;const d=rowDate(r);if(d){const stamp=d.getTime();first=Math.min(first,stamp);last=Math.max(last,stamp);}}
+  return Number.isFinite(first)?{min:new Date(first),max:new Date(last)}:null;
+}
+function wheelValues(kind,pick,range){
+  const {min,max}=range, loY=min.getFullYear(), hiY=max.getFullYear();
+  if(kind==="year")return getRange(loY,hiY);
+  const loM=pick.year===loY?min.getMonth()+1:1, hiM=pick.year===hiY?max.getMonth()+1:12;
+  if(kind==="month")return getRange(loM,hiM);
+  const loD=pick.year===loY&&pick.month===min.getMonth()+1?min.getDate():1;
+  const hiD=pick.year===hiY&&pick.month===max.getMonth()+1?max.getDate():new Date(pick.year,pick.month,0).getDate();
+  return getRange(loD,hiD);
+}
+function clampPick(proposed,range){
+  const next={...proposed};
+  for(const kind of dims){
+    const allowed=wheelValues(kind,next,range);
+    next[kind]=clamp(next[kind],allowed[0],allowed.at(-1));
+  }
+  return next;
+}
+function rowHeight(col){return col.firstElementChild?.offsetHeight||34;}
+function wheelPaint(col){
+  const h=rowHeight(col), index=col.scrollTop/h, active=clamp(Math.round(index),0,col.children.length-1);
+  Array.from(col.children).forEach((el,i)=>{
+    const delta=clamp(i-index,-3,3), distance=Math.abs(delta);
+    el.style.setProperty("--wheel-tilt",(-delta*23)+"deg");
+    el.style.setProperty("--wheel-scale",String(1-distance*.10));
+    el.style.setProperty("--wheel-alpha",String(1-distance*.21));
+    el.setAttribute("aria-selected",String(i===active));
+  });
+  if(col.children[active])col.setAttribute("aria-activedescendant",col.children[active].id);
+}
+function renderWheels(){
+  if(!bounds||!picked)return;
+  const ticket=++wheelSync;
+  for(const kind of dims){
+    const col=wheels[kind], values=wheelValues(kind,picked,bounds);
+    if(col.values?.join()!==values.join()){
+      col.values=values;
+      col.replaceChildren(...values.map(value=>{
+        const item=make("div","wheel-option");item.id="date-"+kind+"-"+value;
+        item.setAttribute("role","option");
+        item.append(make("span","",kind==="month"?monthLabels[value-1]:String(value)));
+        item.onclick=()=>selectWheel(kind,value);
+        return item;
+      }));
+    }
+    col.scrollTop=values.indexOf(picked[kind])*rowHeight(col);wheelPaint(col);
+  }
+  requestAnimationFrame(()=>{if(ticket!==wheelSync||!$("dateSheet").open)return;for(const kind of dims)wheelPaint(wheels[kind]);});
+}
+function selectWheel(kind,value){
+  if(!bounds||!Number.isFinite(value))return;
+  const newPick=clampPick({...picked,[kind]:value},bounds);
+  if(dims.every(key=>newPick[key]===picked[key]))return;
+  picked=newPick;renderWheels();
+}
+for(const kind of dims){
+  const col=wheels[kind];
+  let settle;
+  col.addEventListener("scroll",()=>{
+    if(!$("dateSheet").open||!col.values)return;
+    wheelPaint(col);clearTimeout(settle);
+    settle=setTimeout(()=>{
+      if(!$("dateSheet").open)return;
+      const i=clamp(Math.round(col.scrollTop/rowHeight(col)),0,col.values.length-1);
+      selectWheel(kind,col.values[i]);
+    },115);
+  },{passive:true});
+  col.addEventListener("keydown",event=>{
+    if(!picked||!col.values||!["ArrowUp","ArrowDown","Home","End","PageUp","PageDown"].includes(event.key))return;
+    event.preventDefault();
+    const i=col.values.indexOf(picked[kind]), last=col.values.length-1;
+    const j=event.key==="Home"?0:event.key==="End"?last:clamp(i+({ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5}[event.key]||0),0,last);
+    selectWheel(kind,col.values[j]);
+  });
+}
 function showDate(){
   $("dateNote").textContent="";
-  const entry=rows.at(-1), d=entry&&rowDate(entry);
-  if(d)$("pickDate").value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
-  $("dateSheet").showModal();
+  bounds=dateBounds();
+  $("goDate").disabled=!bounds;
+  if(bounds){
+    const first=bounds.min, d=bounds.max;
+    picked={year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()};
+    $("dateRange").textContent="Earliest message: "+dateFormatter.format(first);
+  }else{
+    picked=null;for(const kind of dims){wheels[kind].replaceChildren();wheels[kind].values=[];}
+    $("dateRange").textContent="No dated messages in this export.";
+  }
+  $("dateSheet").showModal();renderWheels();
 }
 function show(raw, files, name, person){
   const parsed=parse(raw);if(!parsed.some(r=>r.name))throw new Error("No WhatsApp messages found. Choose the exported ZIP or the chat TXT file.");
@@ -260,10 +353,21 @@ $("cancelSearch").onclick=()=>{setSearch(false);$("searchToggle").focus();};
 $("jump").onclick=$("searchJump").onclick=showDate;
 $("dateClose").onclick=()=>$("dateSheet").close();
 $("goDate").onclick=()=>{
-  const pick=$("pickDate").value.split("-").map(Number);
-  if(pick.length!==3){$("dateNote").textContent="Choose a date first.";return;}
-  const target=new Date(pick[0],pick[1]-1,pick[2]);
-  const next=rows.findIndex(r=>r.name&&rowDate(r)>=target);
+  if(!bounds||!picked)return;
+  // Use the currently visible wheel values even if scrolling just stopped.
+  const visible={...picked};
+  for(const kind of dims){
+    const col=wheels[kind], idx=clamp(Math.round(col.scrollTop/rowHeight(col)),0,col.values.length-1);
+    visible[kind]=col.values[idx]??picked[kind];
+  }
+  picked=clampPick(visible,bounds);
+  const target=new Date(picked.year,picked.month-1,picked.day);
+  let next=-1, best=Infinity;
+  for(let i=0;i<rows.length;i++){
+    if(!rows[i].name)continue;
+    const date=rowDate(rows[i]);
+    if(date&&date>=target&&+date<best){next=i;best=+date;if(best===+target)break;}
+  }
   if(next<0){$("dateNote").textContent="There are no messages on or after that date.";return;}
   $("dateSheet").close();setSearch(false);jumpRow(next);
 };

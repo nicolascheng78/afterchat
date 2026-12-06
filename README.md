@@ -8,3 +8,5 @@ Open a conversation and tap the expand icon beside Search. This fills the web vi
 
 ### Liquid Glass view
 Open the contact header to see chat info, search, jump by date, and change appearance. Search highlights matches in the original conversation and navigates between them. The terrace wallpaper is original vector artwork. The interface adapts the look of the reference while remaining a read-only archive.
+
+The custom month/day/year wheel is bounded by the earliest and latest dated messages in the imported archive. A date without messages jumps to the next available message. Use touch, a scroll wheel, or arrow keys.

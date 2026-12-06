@@ -107,3 +107,34 @@ body:not(.focused) #reader :is(.bar,.findbar){padding-top:calc(8px + env(safe-ar
 body:not(.focused) #reader .floating-dock{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 body:not(.focused) #reader .messages{padding-top:calc(var(--top) + 10px + env(safe-area-inset-top));padding-bottom:calc(var(--bottom) + 9px + env(safe-area-inset-bottom));scroll-padding-block:calc(var(--top) + 10px + env(safe-area-inset-top)) calc(var(--bottom) + env(safe-area-inset-bottom))}
 }
+
+/* The full contact row is one tinted optical surface, not text over bubbles. */
+#reader{--prism-top:rgba(36,43,39,.9);--prism-bottom:rgba(43,51,46,.82);--prism-contour:#ffffff30;--prism-light:#c3eee31b;--prism-violet:#cad1ff1a}
+#reader[data-theme=light]{--prism-top:rgba(247,250,244,.94);--prism-bottom:rgba(224,234,223,.86);--prism-contour:#ffffffd6;--prism-light:#d1ffef55;--prism-violet:#dde4ff84}
+#reader :is(.bar,.findbar){
+ isolation:isolate;
+ background:radial-gradient(ellipse at 9% -60%,var(--prism-light),transparent 67%),radial-gradient(ellipse at 91% 155%,var(--prism-violet),transparent 59%),linear-gradient(174deg,var(--prism-top),var(--prism-bottom));
+ backdrop-filter:blur(26px) saturate(1.65) contrast(.90);
+ -webkit-backdrop-filter:blur(26px) saturate(1.65) contrast(.90);
+ box-shadow:inset 0 1px 0 #ffffff10,0 5px 17px #111a151f;
+ border-bottom:1px solid var(--prism-contour)
+}
+#reader :is(.bar,.findbar)::after{
+ content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+ background:linear-gradient(96deg,transparent 4%,#fff6 21%,#c9f4e447 49%,#d4d9f774 74%,transparent 96%);
+ opacity:.60
+}
+#reader .identity{text-shadow:none}
+#reader .identity #title{font-weight:680}
+#reader #dateSheet{width:min(100%,500px);max-width:100%;border-bottom:0;border-radius:27px 27px 0 0;margin:auto auto 0;padding:14px 16px max(23px,env(safe-area-inset-bottom));background:var(--sheet)}
+#reader .date-wheels{--wheel-row:34px;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.75fr) minmax(0,1.15fr);margin:11px auto 3px;max-width:430px}
+.date-wheels::before{content:"";position:absolute;z-index:-1;inset:50% 0 auto;height:var(--wheel-row);transform:translateY(-50%);background:#80808030;border-radius:14px}
+.wheel-list{height:calc(5 * var(--wheel-row));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding-block:calc(2 * var(--wheel-row));text-align:center;outline-offset:-2px;touch-action:pan-y;perspective:185px;mask-image:linear-gradient(transparent,#000 27%,#000 73%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 27%,#000 73%,transparent)}
+.wheel-list::-webkit-scrollbar{display:none}
+.wheel-option{height:var(--wheel-row);display:grid;place-items:center;scroll-snap-align:center;line-height:1;font-size:clamp(17px,5.9vw,25px);font-weight:430;cursor:pointer;color:var(--fg);user-select:none}
+.wheel-option span{display:block;pointer-events:none;transform:perspective(110px) rotateX(var(--wheel-tilt,0deg)) scale(var(--wheel-scale,1));opacity:var(--wheel-alpha,1);transform-origin:center}
+.wheel-option[aria-selected=true]{font-weight:600}
+#dateSheet .date-range{margin:0 0 5px;text-align:center;color:var(--sub);font-size:11px}
+#dateSheet #goDate{border-radius:999px}
+@media(prefers-reduced-motion:reduce){.wheel-option span{transform:none}}
+@media(prefers-reduced-transparency:reduce){#reader :is(.bar,.findbar){background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none}}
