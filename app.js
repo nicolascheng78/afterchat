@@ -1,6 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id), dec=new TextDecoder(), mb=1024**2, page=240;
 let rows=[], archive=new Map(), urls=[], observer, run=0, limit=page, names=[], fileTitle="", messageCount=0, nativeFull=false;
+let viewEnd=0, matchRows=[], matchAt=-1, queryText="", firstChoosing=false;
 const dateFormatter=new Intl.DateTimeFormat("en",{dateStyle:"medium"});
 const base=s=>s.split(/[\\/]/).pop();
 const ext=s=>s.split(".").pop().toLowerCase();
@@ -59,13 +60,14 @@ function parse(raw){
   messages.forEach(x=>x.body=x.body.trimEnd());
   return messages;
 }
-function dateString(r){
+function rowDate(r){
   const iso=r.a.length===4, md=$("dateOrder").value==="mdy";
   let y=+(iso?r.a:r.c), m=+(iso?r.b:md?r.a:r.b), d=+(iso?r.c:md?r.b:r.a);
   if(y<100)y+=y>=70?1900:2000;
   const value=new Date(y,m-1,d);
-  return value.getMonth()===m-1&&value.getDate()===d?dateFormatter.format(value):[r.a,r.b,r.c].join("/");
+  return value.getMonth()===m-1&&value.getDate()===d?value:null;
 }
+function dateString(r){const d=rowDate(r);return d?dateFormatter.format(d):[r.a,r.b,r.c].join("/");}
 function make(tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el;}
 const types={jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",gif:"image/gif",webp:"image/webp",avif:"image/avif",opus:"audio/ogg; codecs=opus",ogg:"audio/ogg",m4a:"audio/mp4",mp3:"audio/mpeg",wav:"audio/wav",aac:"audio/aac",mp4:"video/mp4",mov:"video/quicktime",webm:"video/webm"};
 function attachment(body){
@@ -117,45 +119,90 @@ function header(){
   const title=me&&names.length===2?names.find(n=>n!==me)||fileTitle:fileTitle;
   $("title").textContent=title;
   $("avatar").textContent=[...title.trim()].slice(0,1).join("").toUpperCase()||"·";
+  $("infoAvatar").textContent=$("avatar").textContent; $("infoName").textContent=title;
 }
 function render(mode="bottom"){
   observer?.disconnect();
   for(const u of urls)URL.revokeObjectURL(u);urls=[];
-  const pane=$("messages"), old=pane.scrollHeight-pane.scrollTop, previous=pane.scrollTop, query=$("search").value.trim().toLowerCase();
+  const pane=$("messages"), old=pane.scrollHeight-pane.scrollTop, previous=pane.scrollTop;
   observer=typeof IntersectionObserver==="function"?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){observer.unobserve(e.target);e.target.click();}},{root:pane}):null;
-  const list=query?rows.filter(r=>(r.name+" "+r.body).toLowerCase().includes(query)):rows;
-  $("count").textContent=query?list.length+" matching messages":messageCount.toLocaleString()+" messages";
-  const frag=document.createDocumentFragment();
-  if(list.length>limit){
-    const more=make("button","",query?"Show more matches":"Load earlier messages");
-    more.onclick=()=>{limit+=page;render(query?"same":"earlier");};frag.append(more);
+  $("count").textContent=messageCount.toLocaleString()+" messages";
+  const frag=document.createDocumentFragment(), start=Math.max(0,viewEnd-limit);
+  if(start){
+    const more=make("button","","Load earlier messages");
+    more.onclick=()=>{limit+=page;render("earlier");};frag.append(more);
   }
   let last="", lastName="";
-  for(const r of query?list.slice(0,limit):list.slice(-limit)){
-    const date=dateString(r);
+  for(let i=start;i<viewEnd;i++){
+    const r=rows[i];    const date=dateString(r);
     if(date!==last){frag.append(make("div","day",date));last=date;lastName="";}
     if(!r.name){frag.append(make("div","notice",r.body));lastName="";continue;}
     const mine=$("person").value&&r.name===$("person").value;
     const first=r.name!==lastName;lastName=r.name;
-    const box=make("article","bubble"+(mine?" mine":"")+(first?" tail":""));
-    box.setAttribute("aria-label",r.name);
+    const nextRow=rows[i+1], tail=!nextRow||nextRow.name!==r.name||nextRow.a!==r.a||nextRow.b!==r.b||nextRow.c!==r.c;
+    const box=make("article","bubble"+(mine?" mine":"")+(tail?" tail":""));
+    box.setAttribute("aria-label",r.name);box.dataset.row=String(i);
     if(first&&!mine&&(names.length>2||!$("person").value))box.append(make("b","",r.name));
     const file=attachment(r.body), time=make("time",file?"media-time":null,prettyTime(r.time));
     time.title=r.time;
     if(file){
       media(box,file,run);
-      if(file.caption)box.append(make("p","",file.caption));
+      if(file.caption){const caption=make("p");highlight(caption,file.caption,i);box.append(caption);}
       box.append(time);
     }else{
       const omitted=/^(?:<?media omitted>?|(?:image|video|audio|sticker|document|gif) omitted)$/i.test(r.body);
-      const body=make("p","has-time"+(omitted?" omitted":""),r.body);
+      const body=make("p","has-time"+(omitted?" omitted":""));highlight(body,r.body,i);
       body.append(time);box.append(body);
     }
     frag.append(box);
   }
-  if(!list.length)frag.append(make("div","notice","No messages match."));
+  if(viewEnd<rows.length){
+    const later=make("button","","Load later messages");
+    later.onclick=()=>{const currentStart=Math.max(0,viewEnd-limit);viewEnd=Math.min(rows.length,viewEnd+page);limit=viewEnd-currentStart;render("same");};
+    frag.append(later);
+  }
   pane.replaceChildren(frag);
-  pane.scrollTop=mode==="earlier"?pane.scrollHeight-old:mode==="same"?previous:query?0:pane.scrollHeight;
+  pane.scrollTop=mode==="earlier"?pane.scrollHeight-old:mode==="same"?previous:pane.scrollHeight;
+}
+function highlight(node,value,index){
+  if(!queryText){node.append(value);return;}
+  const pattern=new RegExp(queryText.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+  let pos=0;
+  for(const m of value.matchAll(pattern)){
+    node.append(value.slice(pos,m.index),make("mark",matchRows[matchAt]===index?"active-match":"",m[0]));
+    pos=m.index+m[0].length;
+  }
+  node.append(value.slice(pos));
+}
+function jumpRow(index){
+  if(index<0||index>=rows.length)return;
+  const start=Math.max(0,viewEnd-limit);
+  if(index<start||index>=viewEnd){
+    limit=page;viewEnd=Math.min(rows.length,index+Math.floor(page/2));
+  }
+  render("same");
+  $("messages").querySelector('[data-row="'+index+'"]')?.scrollIntoView({block:"center",behavior:"instant"});
+}
+function matchStatus(){
+  $("matches").textContent=!queryText?"":matchRows.length?(matchAt+1)+" of "+matchRows.length.toLocaleString()+" matches":"No matches";
+  $("prevMatch").disabled=matchAt<=0;
+  $("nextMatch").disabled=matchAt<0||matchAt>=matchRows.length-1;
+}
+function moveMatch(by){
+  const next=matchAt+by;
+  if(next>=0&&next<matchRows.length){matchAt=next;matchStatus();jumpRow(matchRows[matchAt]);}
+}
+function clearSearch(){queryText="";matchRows=[];matchAt=-1;$("search").value="";matchStatus();}
+function setSearch(on){
+  setPanel("findbar","searchToggle",on);$("normalDock").hidden=on;$("searchDock").hidden=!on;
+  if(on){matchStatus();$("search").focus();}
+  else{clearSearch();render("same");}
+}
+function showDate(){
+  $("dateNote").textContent="";
+  const entry=rows.at(-1), d=entry&&rowDate(entry);
+  if(d)$("pickDate").value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+  $("dateSheet").showModal();
 }
 function show(raw, files, name, person){
   const parsed=parse(raw);if(!parsed.some(r=>r.name))throw new Error("No WhatsApp messages found. Choose the exported ZIP or the chat TXT file.");
@@ -166,8 +213,8 @@ function show(raw, files, name, person){
   $("dateLabel").hidden=rows.every(r=>r.a.length===4);
   $("dateOrder").value=rows.some(r=>r.a.length!==4&&+r.b>12)?"mdy":"dmy";
   fileTitle=name==="Demo chat"?name:name.replace(/\.(zip|txt)$/i,"").replace(/^WhatsApp Chat\s*(?:with\s*|[-–]\s*)?/i,"")||"Conversation";header();
-  $("search").value="";limit=page;$("reader").hidden=false;$("welcome").hidden=true;setPanel("controls","options",!person);setPanel("findbar","searchToggle",false);render();
-  if(!person)$("person").focus();
+  clearSearch();limit=page;viewEnd=rows.length;$("reader").hidden=false;$("welcome").hidden=true;firstChoosing=!person;setPanel("controls","options",!person);setSearch(false);
+  if(firstChoosing){$("details").showModal();$("person").focus();}
 }
 $("file").addEventListener("change",async e=>{
   const f=e.target.files[0];if(!f)return;
@@ -194,28 +241,36 @@ $("demo").onclick=()=>{
 $("close").onclick=()=>{
   if(document.fullscreenElement=== $("reader"))document.exitFullscreen?.().catch(()=>{});
   setFocus(false);
+  for(const id of ["details","dateSheet"])if($(id).open)$(id).close();
   ++run;rows=[];names=[];messageCount=0;fileTitle="";archive=new Map();observer?.disconnect();urls.forEach(URL.revokeObjectURL);urls=[];
   $("messages").replaceChildren();$("person").replaceChildren();$("search").value="";$("title").textContent="";$("count").textContent="";$("status").textContent="";$("reader").hidden=true;$("welcome").hidden=false;$("file").focus();
 };
 $("person").onchange=()=>{
   header();
-  if($("person").value){
-    const pane=$("messages"), bottom=pane.scrollHeight-pane.scrollTop-pane.clientHeight<28;
-    setPanel("controls","options",false);render(bottom?"bottom":"same");
-  }else render("same");
+  render("same");
+  if(firstChoosing&&$("person").value){firstChoosing=false;$("details").close();}
 };
-$("options").onclick=()=>{
-  const on=$("controls").hidden;
-  if(on&& !$("findbar").hidden){setPanel("findbar","searchToggle",false);$("search").value="";limit=page;render();}
-  setPanel("controls","options",on);
+$("contactInfo").onclick=()=>$("details").showModal();
+$("infoClose").onclick=()=>$("details").close();
+$("infoSearch").onclick=()=>{$("details").close();setSearch(true);};
+$("infoDate").onclick=()=>{$("details").close();showDate();};
+$("options").onclick=()=>setPanel("controls","options",$("controls").hidden);
+$("searchToggle").onclick=()=>setSearch(true);
+$("cancelSearch").onclick=()=>{setSearch(false);$("searchToggle").focus();};
+$("jump").onclick=$("searchJump").onclick=showDate;
+$("dateClose").onclick=()=>$("dateSheet").close();
+$("goDate").onclick=()=>{
+  const pick=$("pickDate").value.split("-").map(Number);
+  if(pick.length!==3){$("dateNote").textContent="Choose a date first.";return;}
+  const target=new Date(pick[0],pick[1]-1,pick[2]);
+  const next=rows.findIndex(r=>r.name&&rowDate(r)>=target);
+  if(next<0){$("dateNote").textContent="There are no messages on or after that date.";return;}
+  $("dateSheet").close();setSearch(false);jumpRow(next);
 };
-$("searchToggle").onclick=()=>{
-  if(!$("findbar").hidden){$("cancelSearch").click();return;}
-  setPanel("controls","options",false);setPanel("findbar","searchToggle",true);$("search").focus();
-};
-$("cancelSearch").onclick=()=>{
-  $("search").value="";limit=page;setPanel("findbar","searchToggle",false);render();$("searchToggle").focus();
-};
+$("latest").onclick=()=>{limit=page;viewEnd=rows.length;render();};
+$("appearance").onchange=()=>$("reader").dataset.theme=$("appearance").value;
+$("prevMatch").onclick=()=>moveMatch(-1);
+$("nextMatch").onclick=()=>moveMatch(1);
 $("fullscreen").onclick=()=>{
   if(document.body.classList.contains("focused")){
     setFocus(false);
@@ -232,9 +287,15 @@ document.addEventListener("fullscreenchange",()=>{
   else if(nativeFull){nativeFull=false;setFocus(false);}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key!=="Escape"||$("reader").hidden)return;
+  if(e.key!=="Escape"||$("reader").hidden||$("details").open||$("dateSheet").open)return;
   if(!$("findbar").hidden){$("cancelSearch").click();return;}
   if(!document.fullscreenElement&&document.body.classList.contains("focused"))setFocus(false);
 });
 $("dateOrder").onchange=()=>render("same");
-$("search").oninput=()=>{limit=page;render();};
+$("search").oninput=()=>{
+  queryText=$("search").value.trim();
+  const q=queryText.toLowerCase();matchRows=[];
+  if(q)for(let i=0;i<rows.length;i++)if(rows[i].body.toLowerCase().includes(q))matchRows.push(i);
+  matchAt=matchRows.length-1;matchStatus();
+  if(matchAt>=0)jumpRow(matchRows[matchAt]);else render("same");
+};

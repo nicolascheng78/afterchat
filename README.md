@@ -5,3 +5,6 @@ Serve the folder as a static site. On GitHub Pages: Settings → Pages → Deplo
 
 ### Full screen on iPhone
 Open a conversation and tap the expand icon beside Search. This fills the web viewport. To remove Safari's address bar as well, add Afterchat to the Home Screen as a web app and launch it from the new icon. Reopen the export from Files in that web app; the archive is not saved between sessions.
+
+### Liquid Glass view
+Open the contact header to see chat info, search, jump by date, and change appearance. Search highlights matches in the original conversation and navigates between them. The terrace wallpaper is original vector artwork. The interface adapts the look of the reference while remaining a read-only archive.

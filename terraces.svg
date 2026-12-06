@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="960" viewBox="0 0 480 960" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="s" x2=".25" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#838880"/><stop offset=".48" stop-color="#94988c"/><stop offset="1" stop-color="#59614f"/></linearGradient>
+ <linearGradient id="g" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#67714a"/><stop offset=".17" stop-color="#7b8250"/><stop offset=".35" stop-color="#464c32"/><stop offset="1" stop-color="#1f2c20"/></linearGradient>
+ <linearGradient id="v" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#212c29" stop-opacity=".38"/><stop offset=".2" stop-color="#1e2925" stop-opacity=".02"/><stop offset=".8" stop-color="#0b140f" stop-opacity=".13"/><stop offset="1" stop-color="#08120c" stop-opacity=".73"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="3.6"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".37" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#s)" d="M0 0h480v960H0z"/>
+<g opacity=".29" filter="url(#soft)" fill="#4e5f51"><path d="M0 249c55-19 102 13 147 32 62 26 76-18 155-46 52-18 96-1 178 48v310H0z"/><path d="M0 327c59-34 123-25 202 2 141 48 133-12 278-25v286H0z"/></g>
+<g fill="url(#g)" stroke="#7b8052" stroke-opacity=".55" stroke-width="2" filter="url(#soft)">
+<path d="M480 243c-100 6-124 11-130 25-13 17-31 18-83 20-32 2-46 15-48 36-2 18-22 28-56 30-56 3-65 21-78 51L0 436v524h480z"/>
+<path d="M480 281c-84-2-120 11-124 23-8 22-34 24-105 30-51 4-63 21-81 38C131 410 49 394 0 432v528h480z"/>
+<path d="M480 341c-74-11-160 18-169 34-18 31-80 30-142 40-75 12-113 20-169 52v493h480z"/>
+<path d="M480 401c-106-8-137 20-150 40-18 24-60 28-148 39-48 6-123 12-182 58v422h480z"/>
+<path d="M480 469c-111-4-109 21-135 35-47 32-127 29-187 42-55 12-128 14-158 59v355h480z"/>
+<path d="M480 549c-65-4-102 4-123 26-26 32-153 34-236 47-52 8-105 24-121 62v276h480z"/>
+<path d="M480 636c-77-14-116 27-147 39-43 15-131 4-204 25-40 11-101 12-129 43v217h480z"/>
+<path d="M480 711c-41-6-92 14-129 27-74 22-161 12-229 28-59 14-102 19-122 45v149h480z"/>
+<path d="M480 798c-152 11-195 39-302 42C94 842 42 850 0 876v84h480z"/>
+<path d="M480 887c-98-5-144 29-234 31-88 0-147-5-246 25v17h480z"/>
+</g><rect width="480" height="960" opacity=".12" filter="url(#grain)"/><rect width="480" height="960" fill="url(#v)"/>
+</svg>
