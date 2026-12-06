@@ -12,3 +12,5 @@ Open the contact header to see chat info, search, jump by date, and change appea
 The custom month/day/year wheel is bounded by the earliest and latest dated messages in the imported archive. A date without messages jumps to the next available message. Use touch, a scroll wheel, or arrow keys.
 
 Use **Contact info → Chat settings → Hide omitted media** to hide export placeholders. This applies to both reading and search; it leaves attachments and the original ZIP untouched.
+
+The landing has interactive read, search and date previews using an entirely fictional conversation. The previews run locally without trackers or external fonts and honor reduced motion. They do not write to the saved archive.

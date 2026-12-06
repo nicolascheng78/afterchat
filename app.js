@@ -357,7 +357,7 @@ $("close").onclick=()=>{
   setFocus(false);
   for(const id of ["details","dateSheet","installSheet"])if($(id).open)$(id).close();
   ++run;rows=[];allRows=[];names=[];messageCount=0;fileTitle="";archive=new Map();observer?.disconnect();urls.forEach(URL.revokeObjectURL);urls=[];
-  $("messages").replaceChildren();$("person").replaceChildren();$("search").value="";$("title").textContent="";$("count").textContent="";$("status").textContent="";$("reader").hidden=true;$("welcome").hidden=false;$("file").focus();
+  $("messages").replaceChildren();$("person").replaceChildren();$("search").value="";$("title").textContent="";$("count").textContent="";$("status").textContent="";$("reader").hidden=true;$("welcome").hidden=false;($("pickArchive")||$("file")).focus({preventScroll:true});
 };
 $("person").onchange=()=>{
   header();
