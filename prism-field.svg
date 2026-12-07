@@ -1,0 +1,22 @@
+<svg width="1024" height="820" viewBox="0 0 1024 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="ground" cx="0" cy="0" r="1" gradientTransform="matrix(670 630 -710 705 745 188)" gradientUnits="userSpaceOnUse"><stop stop-color="#35404c"/><stop offset=".51" stop-color="#1c232d"/><stop offset="1" stop-color="#10141a"/></radialGradient>
+ <linearGradient id="metal" x1="330" y1="480" x2="785" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#1c2732"/><stop offset=".34" stop-color="#344451"/><stop offset=".63" stop-color="#adbec6"/><stop offset=".77" stop-color="#50626e"/><stop offset="1" stop-color="#242c37"/></linearGradient>
+ <linearGradient id="rim" x1="170" y1="630" x2="1000" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#5a6671" stop-opacity="0"/><stop offset=".44" stop-color="#a4bac5" stop-opacity=".6"/><stop offset=".75" stop-color="#c5d5dc" stop-opacity=".75"/><stop offset="1" stop-color="#69838e" stop-opacity=".18"/></linearGradient>
+ <linearGradient id="shade" x1="520" y1="275" x2="560" y2="840" gradientUnits="userSpaceOnUse"><stop stop-color="#0f131a" stop-opacity="0"/><stop offset="1" stop-color="#0b1015" stop-opacity=".82"/></linearGradient>
+</defs>
+<rect width="1024" height="820" fill="url(#ground)"/>
+<path d="M-95 755c257-29 345-155 516-331C626 215 810 334 1102 63l-10 204C827 486 627 355 478 553 278 822 124 851-95 874V755Z" fill="url(#metal)" opacity=".75"/>
+<g stroke="url(#rim)">
+ <path d="M-90 754c260-36 396-197 517-331C626 203 817 334 1093 64" stroke-width="2"/>
+ <path d="M-90 775c258-39 404-201 533-342C641 216 826 339 1093 87" stroke-width="5" opacity=".65"/>
+ <path d="M-90 793c258-39 414-202 552-354C662 222 843 349 1093 104" stroke-width="1.5"/>
+ <path d="M-90 826c257-32 427-194 575-367C675 240 849 373 1093 124" stroke-width="3" opacity=".55"/>
+ <path d="M-90 850c265-31 439-198 588-375C690 247 860 388 1093 150" opacity=".65"/>
+ <path d="M-90 881c266-30 447-196 602-390C698 260 868 410 1093 177" stroke-width="1.5"/>
+</g>
+<g stroke="#9fb0c0" stroke-opacity=".12"><path d="M-55 731c263-56 331-163 454-306C589 203 777 315 1070 37"/><path d="M-55 698c253-53 320-143 437-282C569 196 763 291 1075 2"/><path d="M-55 673c260-66 306-140 416-277C541 171 750 274 1069-26"/></g>
+<path d="M90 319C281 119 509 192 648 109 792 24 842 130 1092 20" stroke="url(#rim)" stroke-width="2.5" opacity=".75"/>
+<path d="M90 331C275 139 524 205 662 117 786 39 846 145 1092 31" stroke="url(#rim)" opacity=".5"/>
+<rect width="1024" height="820" fill="url(#shade)"/>
+</svg>
