@@ -28,8 +28,6 @@
 .afterchat-studio #welcome .file-note{margin:8px 0 0;font-size:11px;color:#98a398}.file-note span{color:#879987;padding-inline:3px}
 .afterchat-studio .saved-panel{border:1px solid #b8d5ad55;border-radius:12px;background:#19251d;padding:9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;max-width:420px;margin:0 0 12px}
 .saved-meta{min-width:0}.afterchat-studio .saved-meta span{font:600 9px ui-monospace,SFMono-Regular,monospace;color:var(--sage);display:block;letter-spacing:.12em}.saved-meta strong{display:block;width:100%;line-height:1.2;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.afterchat-studio .saved-panel #openSaved{border:0;background:var(--sage);color:#18261c;border-radius:7px;font-size:12px;padding:6px 8px}
-.afterchat-studio .saved-panel #removeSaved{grid-column:1/-1;justify-self:start;background:none;border:0;color:#acb8ab;font-size:11px;padding:3px 0;min-height:23px}
 .afterchat-studio #status{font-size:12px;color:#fbbfae;margin:10px 0 0}.afterchat-studio #status[data-kind=notice]{color:#bfccba}
 .hero-show{position:relative;isolation:isolate;min-width:0;min-height:520px;display:grid;place-items:center;padding:37px 22px 58px;overflow:hidden;background:#141b16;border:1px solid #a2b9a13b;border-radius:23px;box-shadow:0 26px 90px #0006}
 .show-halo{position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 52% 74%,#81aa695f 0,transparent 51%),radial-gradient(ellipse at 40% -40%,#7a968279 0,transparent 68%),linear-gradient(150deg,#171f19,#101812 75%)}
@@ -84,3 +82,16 @@
 .preview-tabs button{min-height:35px}
 .afterchat-studio #welcome .hero-lede{max-width:400px}
 @media(max-width:770px){.preview-tabs button{min-height:44px}.afterchat-studio .site-header .nav-open{min-height:40px}.hero-show{padding-bottom:69px}}
+
+.afterchat-studio .saved-panel{display:block;padding:12px 12px 6px;max-width:435px}
+.afterchat-studio .saved-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 3px 7px}
+.afterchat-studio .saved-meta strong{width:auto;font-size:15px;white-space:normal;color:#edf3e9}
+.afterchat-studio .saved-meta span{font-size:10px;white-space:nowrap}
+.afterchat-studio #savedList{list-style:none;margin:0;padding:0;max-height:min(48dvh,290px);overflow:auto;overscroll-behavior:contain}
+.afterchat-studio .saved-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center;border-top:1px solid #b8d5ad25}
+.afterchat-studio .saved-row button{min-height:44px;background:none;border:0;border-radius:7px}
+.afterchat-studio .saved-row .saved-open{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;text-align:left;color:#edf3e9;padding:4px 7px 4px 3px}
+.afterchat-studio .saved-open strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+.afterchat-studio .saved-open span{color:var(--sage)}
+.afterchat-studio .saved-row :is(.saved-remove,.saved-cancel){font-size:12px;color:#c5d1c3;padding:0 7px}
+.afterchat-studio .saved-remove-note{font-size:11px;color:#d2c6aa;padding:0 3px}

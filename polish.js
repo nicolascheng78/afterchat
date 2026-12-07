@@ -1,84 +1,137 @@
 "use strict";
-let diskRecord=null, activeRecord=null, opening=false;
-const storeKey="recent";
-let dbPromise;
+let activeArchive=null, archiveBusy=false, savedItems=[], removeCandidate=null, dbPromise, refreshTicket=0;
 function archiveDb(){
   if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
-    const req=indexedDB.open("afterchat-vault",1);
-    req.onupgradeneeded=()=>req.result.createObjectStore("archives");
+    const req=indexedDB.open("afterchat-vault",2);
+    req.onupgradeneeded=()=>{
+      const db=req.result, tx=req.transaction;
+      const archives=db.objectStoreNames.contains("archives")?tx.objectStore("archives"):db.createObjectStore("archives");
+      const list=db.createObjectStore("archive-list");
+      const legacy=archives.get("recent");
+      legacy.onsuccess=()=>{
+        const record=legacy.result;
+        if(record?.blob instanceof Blob)list.put({id:"recent",name:record.name,savedAt:0},"recent");
+      };
+    };
     req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();dbPromise=null;};resolve(db);};
     req.onerror=()=>reject(req.error);
-    req.onblocked=()=>reject(new Error("Another Afterchat window is blocking storage."));
+    req.onblocked=()=>reject(new Error("Close other Afterchat windows and reload to update local storage."));
   }).catch(e=>{dbPromise=null;throw e;});
   return dbPromise;
 }
-async function archiveStore(method,value){
+async function archiveStore(action,id,record){
   const db=await archiveDb();
+  const write=["add","settings","delete"].includes(action);
   return new Promise((resolve,reject)=>{
-    const tx=db.transaction("archives",method==="get"?"readonly":"readwrite"), store=tx.objectStore("archives");
-    const req=method==="put"?store.put(value,storeKey):store[method](storeKey);
+    const tx=db.transaction(["archives","archive-list"],write?"readwrite":"readonly");
+    const archives=tx.objectStore("archives"), list=tx.objectStore("archive-list");
+    let req;
+    if(action==="list")req=list.getAll();
+    if(action==="get")req=archives.get(id);
+    if(action==="add"){req=archives.add(record,id);list.add({id,name:record.name,savedAt:record.savedAt},id);}
+    if(action==="settings"){
+      req=archives.get(id);
+      req.onsuccess=()=>{if(req.result)archives.put({...req.result,...record},id);};
+    }
+    if(action==="delete"){req=archives.delete(id);list.delete(id);}
     tx.oncomplete=()=>resolve(req.result);
     tx.onabort=tx.onerror=()=>reject(tx.error||req.error||new Error("Storage is unavailable."));
   });
 }
+function archiveLabel(name){
+  return name.replace(/\.(zip|txt)$/i,"").replace(/^WhatsApp Chat\s*(?:with\s*|[-–]\s*)?/i,"").trim()||"Saved chat";
+}
 function syncSaved(){
-  $("savedPanel").hidden=!diskRecord;
-  $("savedName").textContent=diskRecord?.name??"";
+  const panel=$("savedPanel"), list=$("savedList");
+  panel.hidden=!savedItems.length;$("savedCount").textContent=savedItems.length+" saved";list.replaceChildren();
+  for(const item of savedItems){
+    const label=archiveLabel(item.name), row=make("li","saved-row");
+    const open=make("button","saved-open"), name=make("strong","",label), arrow=make("span","","→");
+    open.type="button";arrow.setAttribute("aria-hidden","true");open.title=item.name;
+    open.append(name,arrow);open.disabled=archiveBusy;open.onclick=()=>void openSaved(item.id);
+    const removing=removeCandidate===item.id, remove=make("button","saved-remove",removing?"Confirm":"Remove");
+    remove.type="button";remove.disabled=archiveBusy;
+    remove.setAttribute("aria-label",(removing?"Confirm removing ":"Remove ")+label);
+    remove.onclick=()=>{
+      if(removing){void removeSaved(item.id);return;}
+      removeCandidate=item.id;syncSaved();list.querySelector(".saved-confirm")?.focus();
+    };
+    if(removing)remove.classList.add("saved-confirm");
+    row.append(open,remove);
+    if(removing){
+      const note=make("small","saved-remove-note","Remove the local copy? Your original file stays.");
+      const cancel=make("button","saved-cancel","Cancel");cancel.type="button";cancel.disabled=archiveBusy;
+      cancel.onclick=()=>{removeCandidate=null;syncSaved();};
+      row.append(note,cancel);
+    }
+    list.append(row);
+  }
+}
+async function refreshSaved(){
+  const ticket=++refreshTicket, entries=await archiveStore("list");
+  if(ticket!==refreshTicket)return;
+  savedItems=entries.sort((a,b)=>b.savedAt-a.savedAt||a.name.localeCompare(b.name));syncSaved();
 }
 function archiveStatus(text="",kind=""){
   $("status").textContent=text;$("status").dataset.kind=kind;
 }
+function setArchiveBusy(busy){
+  archiveBusy=busy;$("demo").disabled=busy;$("pickArchive").disabled=busy;syncSaved();
+}
+function archiveSettings(){
+  return {person:$("person").value,order:$("dateOrder").value,theme:$("appearance").value,hideOmitted:$("hideOmitted").checked};
+}
 async function openLocal(blob,name,record=null){
-  if(opening)return false;
-  opening=true;const ticket=++run;archiveStatus("Opening on this device…","notice");
-  $("demo").disabled=true;$("openSaved").disabled=true;$("removeSaved").disabled=true;
-  try{
-    await openArchive(blob,name,record?.person,record?.order,record?.hideOmitted);
-    if(ticket!==run)return false;
-    if(record?.theme){
-      $("appearance").value=record.theme;$("appearance").onchange();
-    }
-    activeRecord=record;
-    archiveStatus();return true;
-  }catch(e){archiveStatus(e.message);return false;}
-  finally{opening=false;$("demo").disabled=false;$("openSaved").disabled=false;$("removeSaved").disabled=false;}
+  const ticket=++run;archiveStatus("Opening on this device…","notice");
+  await openArchive(blob,name,record?.person,record?.order,record?.hideOmitted);
+  if(ticket!==run)return false;
+  if(record?.theme){$("appearance").value=record.theme;$("appearance").onchange();}
+  archiveStatus();return true;
 }
 $("file").addEventListener("change",async event=>{
   const f=event.target.files[0], remember=$("remember").checked;event.target.value="";
-  if(!f||opening)return;
-  const opened=await openLocal(f,f.name);
-  if(opened&&remember){
-    const current={blob:f.slice(),name:f.name,person:$("person").value,order:$("dateOrder").value,theme:$("appearance").value,hideOmitted:$("hideOmitted").checked};
-    activeRecord=current;
-    try{
-      await archiveStore("put",current);
-      diskRecord=current;syncSaved();
-    }catch{
-      if(activeRecord===current)activeRecord=null;
-      archiveStatus("Chat opened, but this browser couldn't save the ZIP. Keep the original file.");
-    }
-  }
-});
-$("openSaved").onclick=()=>{
-  const saved=diskRecord;
-  if(saved)void openLocal(saved.blob,saved.name,saved);
-};
-$("removeSaved").onclick=async()=>{
-  if(opening)return;
-  $("removeSaved").disabled=true;
+  if(!f||archiveBusy)return;
+  setArchiveBusy(true);activeArchive=null;
   try{
-    await archiveStore("delete");diskRecord=null;activeRecord=null;syncSaved();archiveStatus("Saved copy removed. Your original file was not changed.","notice");
-  }catch{archiveStatus("Couldn't remove the saved copy. Try again.");}
-  finally{$("removeSaved").disabled=false;}
-};
-$("demo").addEventListener("click",()=>{activeRecord=null;});
-$("close").addEventListener("click",()=>{activeRecord=null;});
-for(const key of ["person","dateOrder","appearance","hideOmitted"])$(key).addEventListener("change",()=>{
-  if(!activeRecord)return;
-  Object.assign(activeRecord,{person:$("person").value,order:$("dateOrder").value,theme:$("appearance").value,hideOmitted:$("hideOmitted").checked});
-  archiveStore("put",activeRecord).catch(()=>archiveStatus("Couldn't save your chat settings on this device."));
+    if(!await openLocal(f,f.name)||!remember)return;
+    const id=crypto.randomUUID(), record={blob:f.slice(),name:f.name,savedAt:Date.now(),...archiveSettings()};
+    activeArchive=id;
+    try{await archiveStore("add",id,record);}
+    catch{
+      if(activeArchive===id)activeArchive=null;
+      archiveStatus("Chat opened, but this browser couldn’t save a copy. Existing saved chats are unchanged.");return;
+    }
+    await refreshSaved();
+  }catch(e){archiveStatus(e.message);}
+  finally{setArchiveBusy(false);}
 });
-archiveStore("get").then(saved=>{diskRecord=saved?.blob instanceof Blob?saved:null;syncSaved();}).catch(()=>{});
+async function openSaved(id){
+  if(archiveBusy)return;
+  removeCandidate=null;setArchiveBusy(true);activeArchive=null;
+  try{
+    const record=await archiveStore("get",id);
+    if(!record?.blob){await refreshSaved();archiveStatus("This saved copy is no longer on this device.");return;}
+    if(await openLocal(record.blob,record.name,record))activeArchive=id;
+  }catch(e){archiveStatus(e.message);}
+  finally{setArchiveBusy(false);}
+}
+async function removeSaved(id){
+  if(archiveBusy)return;
+  removeCandidate=null;setArchiveBusy(true);
+  try{
+    await archiveStore("delete",id);
+    if(activeArchive===id)activeArchive=null;
+    await refreshSaved();archiveStatus("Saved copy removed. Your original file was not changed.","notice");
+  }catch{archiveStatus("Couldn’t remove the saved copy. Try again.");}
+  finally{setArchiveBusy(false);}
+}
+$("demo").addEventListener("click",()=>{activeArchive=null;});
+$("close").addEventListener("click",()=>{activeArchive=null;});
+for(const key of ["person","dateOrder","appearance","hideOmitted"])$(key).addEventListener("change",()=>{
+  if(!activeArchive)return;
+  archiveStore("settings",activeArchive,archiveSettings()).catch(()=>archiveStatus("Couldn’t save your chat settings on this device."));
+});
+refreshSaved().catch(e=>archiveStatus(e.message));
 
 /* An optical layer: resample the backdrop with barrel/rim displacement
    and separate RGB offsets. Text/icons are rendered above the lens. */

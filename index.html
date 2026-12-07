@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Afterchat">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=10"><script defer src="app.js?v=10"></script><script defer src="polish.js?v=7"></script><link rel="stylesheet" href="studio.css?v=8"><script defer src="studio.js?v=7"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
+<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=10"><script defer src="app.js?v=10"></script><script defer src="polish.js?v=11"></script><link rel="stylesheet" href="studio.css?v=11"><script defer src="studio.js?v=7"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
 <body class="afterchat-studio"><main><header class="site-header shell"><a class="brand" href="./" aria-label="Afterchat home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#b8d5ad"/><path fill="#15251b" d="M18 8.8c5.7 0 10 3.8 10 8.6S23.7 26 18 26c-1.2 0-2.4-.2-3.4-.5l-5.3 2 1.2-4A7.7 7.7 0 0 1 8 17.4c0-4.8 4.3-8.6 10-8.6Z"/><path d="M12.8 17.5h10.4" fill="none" stroke="#b8d5ad" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="17.5" r="2.6" fill="#15251b" stroke="#b8d5ad" stroke-width="1.6"/></svg>Afterchat</a>
 <nav aria-label="Afterchat"><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><a class="nav-open" href="#import-area">Open archive <svg class="out-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6"/></svg></a></header>
 <section id="welcome">
@@ -11,7 +11,7 @@
 <p class="index-label"><span></span> A PRIVATE WHATSAPP ARCHIVE</p>
 <h1 id="hero-heading">The chats you<br>want to <em>keep.</em></h1>
 <p class="hero-lede">Read your WhatsApp export like a conversation again. Find a message, jump back years, or pick up where you left off.</p>
-<div class="saved-panel" id="savedPanel" hidden><div class="saved-meta"><span>ON THIS DEVICE</span><strong id="savedName"></strong></div><button id="openSaved">Open saved chat →</button><button id="removeSaved" aria-label="Remove saved chat">Remove</button></div>
+<section class="saved-panel" id="savedPanel" aria-labelledby="savedHeading" hidden><div class="saved-meta"><strong id="savedHeading">Saved chats</strong><span id="savedCount"></span></div><ul id="savedList"></ul></section>
 <div class="actions" id="import-area"><button class="primary open-file" id="pickArchive" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5h-17zM3.5 7.5V5h6l2 2h7v2.5"/></svg>Open a chat export</button><button id="demo" class="demo-button">Try the demo <svg class="out-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6"/></svg></button></div>
 <label class="remember-box"><input id="remember" type="checkbox" checked> Remember on this device</label>
 <p class="file-note">ZIP or TXT <span>·</span> No account <span>·</span> No upload</p>
@@ -43,7 +43,7 @@
 <ol><li><span>01</span><h3>Export from WhatsApp</h3><p>Open the chat, tap the contact name, then choose <strong>Export Chat</strong>. Save the file to Files.</p></li><li><span>02</span><h3>Open it here</h3><p>Pick the ZIP or TXT and choose your name, so your side shows up on the right.</p></li><li><span>03</span><h3>Find what matters</h3><p>Search in context, jump to a date, or hide missing-media placeholders. The original stays intact.</p></li></ol>
 </section>
 <section class="privacy-section shell" id="privacy" aria-labelledby="privacy-title" data-reveal>
-<div class="chapter"><span>02 / PRIVACY</span><h2 id="privacy-title">Your chats stay<br> on your device.</h2></div><div><p>Afterchat reads the export in your browser. Remembering it keeps one archive in this browser so you don’t have to pick it every time. It doesn’t sync, and it isn’t locked behind an account.</p><p>Keep the original ZIP as a backup. Afterchat reads an export; it doesn’t restore it to WhatsApp.</p></div>
+<div class="chapter"><span>02 / PRIVACY</span><h2 id="privacy-title">Your chats stay<br> on your device.</h2></div><div><p>Afterchat reads the export in your browser. Saved chats stay in this browser, so you can reopen them without picking the files again. They don’t sync and aren’t locked behind an account.</p><p>Keep the original ZIP as a backup. Afterchat reads an export; it doesn’t restore it to WhatsApp.</p></div>
 </section>
 </section>
 <p id="status" role="status"></p>
