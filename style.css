@@ -175,3 +175,8 @@ body:not(.focused) #reader .messages{padding-top:calc(var(--top) + 10px + env(sa
 #photoSheet :is(button,a){display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border:1px solid #ffffff37;border-radius:99px;background:#202621;color:#f5f7f5;font-size:19px;text-decoration:none}
 #photoSheet a{font-size:14px}
 #photoSheet button:disabled{opacity:.38}
+
+/* Keep fast control taps from invoking Safari's page zoom. Preserve pinch
+   accessibility outside the photo stage, which handles its own gestures. */
+html, #reader .messages, #reader .bar, #reader .floating-dock, #reader .findbar,
+button, a[href], input, select, label, [role="button"]{touch-action:manipulation}
