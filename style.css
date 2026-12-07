@@ -153,3 +153,25 @@ body:not(.focused) #reader .messages{padding-top:calc(var(--top) + 10px + env(sa
 
 #reader .controls .check-setting{display:flex;flex:1 0 100%;align-items:center;gap:8px;min-height:32px;font-size:14px;color:var(--fg)}
 .check-setting input{accent-color:#6ca77b;width:17px;height:17px;margin:0}
+
+/* Images expand from the conversation; exported stickers keep their own scale. */
+#reader .bubble .image-thumb{display:block;max-width:100%;padding:0;border:0;background:none;border-radius:15px;overflow:hidden;color:inherit;cursor:zoom-in}
+#reader .bubble .image-thumb:hover{filter:none}
+#reader .bubble .image-thumb:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#reader .bubble.sticker-bubble{background:none;box-shadow:none;padding:2px 3px}
+#reader .bubble.sticker-bubble::before{display:none}
+#reader .bubble .sticker-thumb{width:clamp(84px,27vw,116px);height:clamp(84px,27vw,116px);border-radius:0}
+#reader .bubble .sticker-thumb img{width:100%;height:100%;object-fit:contain;border-radius:0}
+#reader .bubble.sticker-bubble .media-time{width:max-content;margin-left:auto;padding:2px 7px;border-radius:99px;background:var(--recv)}
+#reader .bubble .attachment-save{color:var(--fg);font-size:.84rem;text-underline-offset:3px}
+#reader #photoSheet{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;margin:0;border:0;border-radius:0;padding:0;background:#0e110f;color:#f5f7f5;overflow:hidden;color-scheme:dark}
+#reader #photoSheet::backdrop{background:#0e110f;backdrop-filter:none}
+#reader #photoSheet[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#photoStage{position:relative;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#fullPhoto{position:absolute;inset:0;margin:auto;display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none;-webkit-touch-callout:none}
+#photoSheet .photo-bar,#photoSheet .photo-tools{z-index:1;display:flex;align-items:center;gap:8px;padding:8px 14px}
+#photoSheet .photo-bar{justify-content:space-between;padding-top:max(8px,env(safe-area-inset-top))}
+#photoSheet .photo-tools{justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#photoSheet :is(button,a){display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border:1px solid #ffffff37;border-radius:99px;background:#202621;color:#f5f7f5;font-size:19px;text-decoration:none}
+#photoSheet a{font-size:14px}
+#photoSheet button:disabled{opacity:.38}
