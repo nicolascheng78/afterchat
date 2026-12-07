@@ -1,57 +1,44 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f7f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Afterchat">
+<meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Afterchat">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=13"><script defer src="app.js?v=13"></script><script defer src="polish.js?v=11"></script><link rel="stylesheet" href="studio.css?v=11"><script defer src="studio.js?v=7"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
+<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="style.css?v=13"><script defer src="app.js?v=14"></script><script defer src="polish.js?v=12"></script><link rel="stylesheet" href="studio.css?v=12"><script defer src="studio.js?v=8"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
 <body class="afterchat-studio"><main><header class="site-header shell"><a class="brand" href="./" aria-label="Afterchat home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#b8d5ad"/><path fill="#15251b" d="M18 8.8c5.7 0 10 3.8 10 8.6S23.7 26 18 26c-1.2 0-2.4-.2-3.4-.5l-5.3 2 1.2-4A7.7 7.7 0 0 1 8 17.4c0-4.8 4.3-8.6 10-8.6Z"/><path d="M12.8 17.5h10.4" fill="none" stroke="#b8d5ad" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="17.5" r="2.6" fill="#15251b" stroke="#b8d5ad" stroke-width="1.6"/></svg>Afterchat</a>
-<nav aria-label="Afterchat"><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><a class="nav-open" href="#import-area">Open archive <svg class="out-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6"/></svg></a></header>
-<section id="welcome">
-<section class="hero shell" aria-labelledby="hero-heading">
-<div class="hero-copy">
-<p class="index-label"><span></span> A PRIVATE WHATSAPP ARCHIVE</p>
-<h1 id="hero-heading">The chats you<br>want to <em>keep.</em></h1>
-<p class="hero-lede">Read your WhatsApp export like a conversation again. Find a message, jump back years, or pick up where you left off.</p>
-<section class="saved-panel" id="savedPanel" aria-labelledby="savedHeading" hidden><div class="saved-meta"><strong id="savedHeading">Saved chats</strong><span id="savedCount"></span></div><ul id="savedList"></ul></section>
-<div class="actions" id="import-area"><button class="primary open-file" id="pickArchive" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5h-17zM3.5 7.5V5h6l2 2h7v2.5"/></svg>Open a chat export</button><button id="demo" class="demo-button">Try the demo <svg class="out-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6"/></svg></button></div>
-<label class="remember-box"><input id="remember" type="checkbox" checked> Remember on this device</label>
-<p class="file-note">ZIP or TXT <span>·</span> No account <span>·</span> No upload</p>
-</div>
-<div class="hero-show" aria-label="Interactive example of the Afterchat reader">
-<div class="show-halo" aria-hidden="true"></div>
-<div class="spec spec-top" aria-hidden="true"><span>01</span> THE READER</div>
-<div class="reader-mock" id="readerMock" data-preview="read" aria-hidden="true">
-  <div class="mock-glass"><span class="mock-back">‹</span><span class="mock-avatar">M</span><span class="mock-person"><b>Maya</b><small>Archived conversation</small></span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></div>
-  <div class="mock-body">
-    <span class="mock-date">November 24, 2026</span>
-    <div class="mock-msg">Coffee tomorrow?<time>5:50 PM</time></div>
-    <div class="mock-msg is-mine">Sure, how about 10?<time>5:51 PM</time></div>
-    <div class="mock-msg match-demo">Let’s meet at the <mark>coffee</mark> shop.<time>5:53 PM</time></div>
-    <div class="mock-msg is-mine">Sounds good!<time>5:54 PM</time></div>
-    <span class="mock-date day-next">November 25, 2026</span>
-    <div class="mock-msg">See you at 10!<time>8:10 AM</time></div>
+<span class="local-label"><span aria-hidden="true"></span> On this device</span></header>
+<div class="workspace shell">
+<section id="welcome" aria-labelledby="libraryHeading">
+  <div class="library-title">
+    <h1 id="libraryHeading">Archives</h1>
+    <p id="welcomeIntro">Open an old WhatsApp chat and read it like a conversation again.</p>
   </div>
-  <div class="mock-bottom"><span class="mock-cal"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M8 4v5m8-5v5M5 11h14"/></svg></span><span class="mock-label">Read-only archive</span><span class="mock-cal">⌄</span></div>
-  <div class="mock-search"><span>⌕</span> coffee <span class="mock-match-count">2 matches</span></div>
-  <div class="mock-wheel"><div>October <span>23</span> <span>2025</span></div><div>November <span>24</span> <span>2026</span></div><div>December <span>25</span> <span>2027</span></div></div>
-</div>
-<div class="preview-tabs" role="group" aria-label="Preview mode"><button type="button" data-preview-mode="read" aria-pressed="true">Read</button><button type="button" data-preview-mode="search" aria-pressed="false">Search</button><button type="button" data-preview-mode="jump" aria-pressed="false">Jump to date</button></div>
-<div class="spec spec-bottom" aria-hidden="true">FICTIONAL DEMO</div>
-</div>
+  <section class="saved-panel" id="savedPanel" aria-labelledby="savedHeading" hidden>
+    <div class="saved-meta"><h2 id="savedHeading">Saved chats</h2><span id="savedCount"></span></div>
+    <ul id="savedList" aria-label="Saved chat archives"></ul>
+  </section>
+  <div class="import-area" id="import-area">
+    <div class="import-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5h-17zM3.5 7.5V5h6l2 2h7v2.5"/></svg>
+      <div><strong>Open a chat export</strong><p>Drop a WhatsApp ZIP or TXT here.</p></div>
+    </div>
+    <div class="actions"><button class="primary open-file" id="pickArchive" type="button">Import chat</button><button id="demo" class="demo-button" type="button">Open sample <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4m-5 0h5v5"/></svg></button></div>
+    <label class="remember-box"><input id="remember" type="checkbox" checked> Keep a copy in this browser</label>
+  </div>
+  <p class="privacy-note">Your chats stay on this device. No uploads or accounts.</p>
+  <details class="import-help"><summary>How to export a WhatsApp chat</summary>
+    <p>In WhatsApp, open the chat, tap the contact or group name, then choose <strong>Export Chat</strong>. Save it to Files, then open the ZIP or TXT here. Include media if you want to view the attachments.</p>
+    <p>Keep the original export as a backup. Saved chats don’t sync, and Afterchat doesn’t restore chats into WhatsApp.</p>
+  </details>
 </section>
-<section id="how" class="steps shell" aria-labelledby="steps-title" data-reveal>
-<div class="chapter"><span>01 / GET STARTED</span><h2 id="steps-title">From ZIP to chat.</h2></div>
-<ol><li><span>01</span><h3>Export from WhatsApp</h3><p>Open the chat, tap the contact name, then choose <strong>Export Chat</strong>. Save the file to Files.</p></li><li><span>02</span><h3>Open it here</h3><p>Pick the ZIP or TXT and choose your name, so your side shows up on the right.</p></li><li><span>03</span><h3>Find what matters</h3><p>Search in context, jump to a date, or hide missing-media placeholders. The original stays intact.</p></li></ol>
-</section>
-<section class="privacy-section shell" id="privacy" aria-labelledby="privacy-title" data-reveal>
-<div class="chapter"><span>02 / PRIVACY</span><h2 id="privacy-title">Your chats stay<br> on your device.</h2></div><div><p>Afterchat reads the export in your browser. Saved chats stay in this browser, so you can reopen them without picking the files again. They don’t sync and aren’t locked behind an account.</p><p>Keep the original ZIP as a backup. Afterchat reads an export; it doesn’t restore it to WhatsApp.</p></div>
-</section>
-</section>
+<aside class="reading-empty" id="readingEmpty" aria-label="Archive reader" hidden>
+  <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4zM8 9h8m-8 4h6"/></svg>
+  <h2>Pick a conversation</h2><p>Open a saved chat to search, jump to a date, or view attachments.</p>
+</aside>
 <p id="status" role="status"></p>
 <input type="file" id="file" accept=".zip,.txt,application/zip,text/plain" aria-label="Open a ZIP or TXT" hidden>
 <section id="reader" hidden aria-label="Conversation">
 <canvas id="prismCanvas" class="prism-layer" aria-hidden="true"></canvas>
 <div class="bar">
-<button class="icon back" id="close" aria-label="Close chat" title="Back to import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button>
+<button class="icon back" id="close" aria-label="Back to archives" title="Back to archives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button>
 <button class="identity" id="contactInfo" aria-label="Contact info"><span class="avatar" id="avatar" aria-hidden="true"></span><span id="title"></span></button>
 <div class="top-glass">
 <button class="icon" id="searchToggle" aria-label="Search chat" aria-controls="findbar" aria-expanded="false" title="Search chat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
@@ -79,5 +66,6 @@
 <div id="photoStage"><img id="fullPhoto" alt="" draggable="false"></div>
 <div class="photo-tools"><button type="button" id="photoMinus" aria-label="Zoom out">−</button><button type="button" id="photoPlus" aria-label="Zoom in">+</button></div>
 </dialog>
-</section><footer class="studio-footer shell"><b>Afterchat</b><span>Independent viewer. Not affiliated with WhatsApp.</span><a href="#import-area">Back to top</a></footer>
+</section></div>
+<footer class="studio-footer shell">Independent viewer. Not affiliated with WhatsApp.</footer>
 </main></body></html>
