@@ -180,3 +180,7 @@ body:not(.focused) #reader .messages{padding-top:calc(var(--top) + 10px + env(sa
    accessibility outside the photo stage, which handles its own gestures. */
 html, #reader .messages, #reader .bar, #reader .floating-dock, #reader .findbar,
 button, a[href], input, select, label, [role="button"]{touch-action:manipulation}
+
+#reader .bubble .pdf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px}
+#reader .bubble .pdf-open{display:inline-flex;align-items:center;min-height:44px;padding:5px 11px;border:1px solid var(--rim);border-radius:12px;background:var(--sheet);color:var(--fg);font:600 14px/1.25 system-ui,sans-serif;text-decoration:none}
+#reader .bubble .pdf-actions .attachment-save{display:inline-grid;place-items:center;min-height:44px}
