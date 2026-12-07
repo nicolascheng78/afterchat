@@ -135,7 +135,7 @@ refreshSaved().catch(e=>archiveStatus(e.message));
 
 /* An optical layer: resample the backdrop with barrel/rim displacement
    and separate RGB offsets. Text/icons are rendered above the lens. */
-const prism=$("prismCanvas"), sample=document.createElement("canvas"), wall=new Image();
+const prism=$("prismCanvas"), sample=document.createElement("canvas"), wall=new Image(), prismWall=new Image();
 const src=sample.getContext("2d",{willReadFrequently:true}), dst=prism.getContext("2d");
 let paintPending=0, visualFailure=false, transformMap, prismWidth=0, prismHeight=0;
 const reduceTransparency=matchMedia("(prefers-reduced-transparency: reduce)");
@@ -148,7 +148,8 @@ function queuePrism(){
 }
 function paintPrism(){
   const reader=$("reader"), pane=$("messages");
-  if(reader.hidden||!wall.complete||!wall.naturalWidth||!src||!dst)return;
+  const light=reader.dataset.theme==="light", wallpaper=light?prismWall:wall;
+  if(reader.hidden||!wallpaper.complete||!wallpaper.naturalWidth||!src||!dst)return;
   const shell=reader.getBoundingClientRect(), header=($("findbar").hidden?reader.querySelector(".bar"):$("findbar")).getBoundingClientRect();
   const scale=Math.min(1,560/header.width), w=Math.max(1,Math.round(header.width*scale)), h=Math.max(1,Math.round(header.height*scale));
   if(w<8||h<8)return;
@@ -171,11 +172,10 @@ function paintPrism(){
     }
   }
   if(prism.style.height!==header.height+"px")prism.style.height=header.height+"px";
-  const light=reader.dataset.theme==="light";
-  const cover=Math.max(shell.width/wall.naturalWidth,shell.height/wall.naturalHeight), dw=wall.naturalWidth*cover, dh=wall.naturalHeight*cover;
+  const cover=Math.max(shell.width/wallpaper.naturalWidth,shell.height/wallpaper.naturalHeight), dw=wallpaper.naturalWidth*cover, dh=wallpaper.naturalHeight*cover;
   src.setTransform(scale,0,0,scale,0,0);
   src.clearRect(0,0,header.width,header.height);
-  src.drawImage(wall,(shell.width-dw)/2,(shell.height-dh)/2,dw,dh);
+  src.drawImage(wallpaper,(shell.width-dw)/2,(shell.height-dh)/2,dw,dh);
   const top=pane.scrollTop, bottom=top+header.height+18;
   const near=pane.querySelectorAll(".bubble,.day");
   // Read only messages crossing the lens. Keep text out of the sampled layer.
@@ -185,7 +185,7 @@ function paintPrism(){
     const el=near[index];
     if(el.offsetTop>bottom)break;
     const x=el.offsetLeft,y=el.offsetTop-top;
-    src.fillStyle=light?(el.classList.contains("mine")?"#b5d9af":"#ecefe8"):(el.classList.contains("mine")?"#516b53":"#242d27");
+    src.fillStyle=light?(el.classList.contains("mine")?"#d9eade":"#f5f8f5"):(el.classList.contains("mine")?"#516b53":"#242d27");
     if(src.roundRect){src.beginPath();src.roundRect(x,y,el.offsetWidth,el.offsetHeight,Math.min(16,el.offsetHeight/2));src.fill();}
     else src.fillRect(x,y,el.offsetWidth,el.offsetHeight);
   }
@@ -196,6 +196,7 @@ function paintPrism(){
   dst.putImageData(out,0,0);reader.classList.add("prism-ready");
 }
 wall.addEventListener("load",queuePrism);wall.src="terraces.svg";
+prismWall.addEventListener("load",queuePrism);prismWall.src="prism-field.svg";
 $("messages").addEventListener("scroll",queuePrism,{passive:true});
 new MutationObserver(queuePrism).observe($("messages"),{childList:true});
 new MutationObserver(queuePrism).observe($("reader"),{attributes:true,attributeFilter:["hidden","data-theme"]});
