@@ -430,18 +430,6 @@ function showDate(){
   }
   $("dateSheet").showModal();renderWheels();
 }
-const stackView=matchMedia("(max-width: 780px)");
-let libraryPosition=0, returnControl=null;
-function readerLayout(open){
-  $("welcome").hidden=open&&stackView.matches;
-  document.body.classList.toggle("reader-open",open);
-  document.body.classList.toggle("library-return",!open);
-  if(open&&stackView.matches)window.scrollTo(0,0);
-  if(!open&&stackView.matches)window.scrollTo(0,libraryPosition);
-}
-stackView.addEventListener("change",()=>{
-  if(!$("reader").hidden)readerLayout(true);
-});
 function show(raw, files, name, person, hideOmitted=false){
   const parsed=parse(raw);if(!parsed.some(r=>r.name))throw new Error("No WhatsApp messages found. Choose the exported ZIP or the chat TXT file.");
   allRows=parsed;archive=files;$("hideOmitted").checked=hideOmitted===true;chooseVisibleRows();
@@ -451,13 +439,8 @@ function show(raw, files, name, person, hideOmitted=false){
   $("dateLabel").hidden=allRows.every(r=>r.a.length===4);
   $("dateOrder").value=allRows.some(r=>r.a.length!==4&&+r.b>12)?"mdy":"dmy";
   fileTitle=name==="Demo chat"?name:name.replace(/\.(zip|txt)$/i,"").replace(/^WhatsApp Chat\s*(?:with\s*|[-–]\s*)?/i,"")||"Conversation";header();
-  if($("reader").hidden){
-    libraryPosition=window.scrollY;
-    returnControl=document.activeElement?.dataset.archiveId??document.activeElement?.id;
-  }
-  clearSearch();limit=page;viewEnd=rows.length;$("reader").hidden=false;readerLayout(true);firstChoosing=!person;setPanel("controls","options",!person);setSearch(false);
+  clearSearch();limit=page;viewEnd=rows.length;$("reader").hidden=false;$("welcome").hidden=true;firstChoosing=!person;setPanel("controls","options",!person);setSearch(false);
   if(firstChoosing){$("details").showModal();$("person").focus();}
-  else $("close").focus({preventScroll:true});
 }
 async function openArchive(blob,name,person,order,hideOmitted){
   const files=ext(name)==="zip"?await zip(blob):new Map();
@@ -482,10 +465,7 @@ $("close").onclick=()=>{
   setFocus(false);
   for(const id of ["details","dateSheet","installSheet","photoSheet"])if($(id).open)$(id).close();
   ++run;rows=[];allRows=[];names=[];messageCount=0;fileTitle="";archive=new Map();observer?.disconnect();urls.forEach(releaseAttachment);urls=[];
-  $("messages").replaceChildren();$("person").replaceChildren();$("search").value="";$("title").textContent="";$("count").textContent="";$("status").textContent="";$("reader").hidden=true;readerLayout(false);
-  const previous=[...$("savedList").querySelectorAll("[data-archive-id]")].find(el=>el.dataset.archiveId===returnControl)
-    ||document.getElementById(returnControl||"pickArchive")||$("pickArchive");
-  previous.focus({preventScroll:true});
+  $("messages").replaceChildren();$("person").replaceChildren();$("search").value="";$("title").textContent="";$("count").textContent="";$("status").textContent="";$("reader").hidden=true;$("welcome").hidden=false;($("pickArchive")||$("file")).focus({preventScroll:true});
 };
 $("person").onchange=()=>{
   header();

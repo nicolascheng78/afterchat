@@ -28,7 +28,7 @@ async function archiveStore(action,id,record){
     let req;
     if(action==="list")req=list.getAll();
     if(action==="get")req=archives.get(id);
-    if(action==="add"){req=archives.add(record,id);list.add({id,name:record.name,savedAt:record.savedAt,summary:record.summary},id);}
+    if(action==="add"){req=archives.add(record,id);list.add({id,name:record.name,savedAt:record.savedAt},id);}
     if(action==="settings"){
       req=archives.get(id);
       req.onsuccess=()=>{if(req.result)archives.put({...req.result,...record},id);};
@@ -43,23 +43,12 @@ function archiveLabel(name){
 }
 function syncSaved(){
   const panel=$("savedPanel"), list=$("savedList");
-  const previousScroll=list.scrollTop;
-  const focused=document.activeElement?.dataset.archiveId;
-  panel.hidden=!savedItems.length;document.body.classList.toggle("has-archives",savedItems.length>0);
-  $("readingEmpty").hidden=!savedItems.length;
-  $("savedCount").textContent=String(savedItems.length);list.replaceChildren();
+  panel.hidden=!savedItems.length;$("savedCount").textContent=savedItems.length+" saved";list.replaceChildren();
   for(const item of savedItems){
     const label=archiveLabel(item.name), row=make("li","saved-row");
-    const open=make("button","saved-open"), name=make("strong","",label), arrow=make("span","archive-arrow","›");
-    const initial=make("span","archive-avatar",[...label][0]?.toUpperCase()||"·");
-    initial.setAttribute("aria-hidden","true");
-    const copy=make("span","archive-copy");
-    const fallback=item.savedAt?"Saved "+dateFormatter.format(item.savedAt):"Saved on this device";
-    copy.append(name,make("small","",item.summary||fallback));
-    open.dataset.archiveId=item.id;
-    if(activeArchive===item.id)open.setAttribute("aria-current","true");
+    const open=make("button","saved-open"), name=make("strong","",label), arrow=make("span","","→");
     open.type="button";arrow.setAttribute("aria-hidden","true");open.title=item.name;
-    open.append(initial,copy,arrow);open.disabled=archiveBusy;open.onclick=()=>void openSaved(item.id);
+    open.append(name,arrow);open.disabled=archiveBusy;open.onclick=()=>void openSaved(item.id);
     const removing=removeCandidate===item.id, remove=make("button","saved-remove",removing?"Confirm":"Remove");
     remove.type="button";remove.disabled=archiveBusy;
     remove.setAttribute("aria-label",(removing?"Confirm removing ":"Remove ")+label);
@@ -77,9 +66,6 @@ function syncSaved(){
     }
     list.append(row);
   }
-  list.scrollTop=previousScroll;
-  if(focused&&!archiveBusy&&!$("welcome").hidden)
-    [...list.querySelectorAll("[data-archive-id]")].find(node=>node.dataset.archiveId===focused)?.focus({preventScroll:true});
 }
 async function refreshSaved(){
   const ticket=++refreshTicket, entries=await archiveStore("list");
@@ -102,26 +88,13 @@ async function openLocal(blob,name,record=null){
   if(record?.theme){$("appearance").value=record.theme;$("appearance").onchange();}
   archiveStatus();return true;
 }
-function archiveSummary(){
-  let earliest=Infinity, latest=-Infinity;
-  for(const row of allRows){
-    if(!row.name)continue;
-    const date=rowDate(row);
-    if(date){earliest=Math.min(earliest,+date);latest=Math.max(latest,+date);}
-  }
-  if(earliest===Infinity)return "";
-  return dateFormatter.format(earliest)+(latest===earliest?"":" – "+dateFormatter.format(latest));
-}
-async function importLocal(f){
-  const remember=$("remember").checked;
+$("file").addEventListener("change",async event=>{
+  const f=event.target.files[0], remember=$("remember").checked;event.target.value="";
   if(!f||archiveBusy)return;
-  if(!/\.(zip|txt)$/i.test(f.name)){archiveStatus("Choose a WhatsApp ZIP or TXT export.");return;}
   setArchiveBusy(true);activeArchive=null;
   try{
-    if(!await openLocal(f,f.name))return;
-    returnControl="pickArchive";
-    if(!remember)return;
-    const id=crypto.randomUUID(), record={blob:f.slice(),name:f.name,savedAt:Date.now(),summary:archiveSummary(),...archiveSettings()};
+    if(!await openLocal(f,f.name)||!remember)return;
+    const id=crypto.randomUUID(), record={blob:f.slice(),name:f.name,savedAt:Date.now(),...archiveSettings()};
     activeArchive=id;
     try{await archiveStore("add",id,record);}
     catch{
@@ -131,9 +104,6 @@ async function importLocal(f){
     await refreshSaved();
   }catch(e){archiveStatus(e.message);}
   finally{setArchiveBusy(false);}
-}
-$("file").addEventListener("change",event=>{
-  const f=event.target.files[0];event.target.value="";void importLocal(f);
 });
 async function openSaved(id){
   if(archiveBusy)return;
@@ -141,7 +111,7 @@ async function openSaved(id){
   try{
     const record=await archiveStore("get",id);
     if(!record?.blob){await refreshSaved();archiveStatus("This saved copy is no longer on this device.");return;}
-    if(await openLocal(record.blob,record.name,record)){activeArchive=id;returnControl=id;}
+    if(await openLocal(record.blob,record.name,record))activeArchive=id;
   }catch(e){archiveStatus(e.message);}
   finally{setArchiveBusy(false);}
 }
@@ -155,14 +125,8 @@ async function removeSaved(id){
   }catch{archiveStatus("Couldn’t remove the saved copy. Try again.");}
   finally{setArchiveBusy(false);}
 }
-$("demo").addEventListener("click",()=>{
-  activeArchive=null;
-  $("savedList").querySelector("[aria-current]")?.removeAttribute("aria-current");
-});
-$("close").addEventListener("click",()=>{
-  activeArchive=null;
-  $("savedList").querySelector("[aria-current]")?.removeAttribute("aria-current");
-});
+$("demo").addEventListener("click",()=>{activeArchive=null;});
+$("close").addEventListener("click",()=>{activeArchive=null;});
 for(const key of ["person","dateOrder","appearance","hideOmitted"])$(key).addEventListener("change",()=>{
   if(!activeArchive)return;
   archiveStore("settings",activeArchive,archiveSettings()).catch(()=>archiveStatus("Couldn’t save your chat settings on this device."));

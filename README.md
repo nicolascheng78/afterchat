@@ -13,6 +13,4 @@ The custom month/day/year wheel is bounded by the earliest and latest dated mess
 
 Use **Contact info → Chat settings → Hide omitted media** to hide export placeholders. This applies to both reading and search; it leaves attachments and the original ZIP untouched.
 
-The library opens directly to saved chats. On desktop it sits beside the conversation; on smaller screens Afterchat shows only one view at a time. Import a ZIP or TXT with the file picker or by dropping it onto the import area. The optional sample is fictional and is never added to the saved library.
-
-This redesign leaves the existing IndexedDB version and stores unchanged. No personal exports are included. To roll back a deployed redesign, revert its commit and leave the Pages source unchanged.
+The landing has interactive read, search and date previews using an entirely fictional conversation. The previews run locally without trackers or external fonts and honor reduced motion. They do not write to the saved archive.
