@@ -458,7 +458,7 @@ async function openArchive(blob,name,person,order,hideOmitted){
 }
 $("demo").onclick=()=>{
   ++run;$("status").textContent="";
-  show("[24/11/2026, 17:50:10] Maya: Coffee tomorrow?\n[24/11/2026, 17:51:30] Alex: Sure, how about 10?\n[24/11/2026, 17:53:00] Maya: Let’s meet at the coffee shop.\n[24/11/2026, 17:53:30] Maya: sticker omitted\n[24/11/2026, 17:54:14] Alex: Sounds good!\n[25/11/2026, 08:10:00] Maya: See you at 10! I got us a table by the window.\n[25/11/2026, 08:12:00] Alex: On my way.\n[25/11/2026, 08:15:00] Maya: I saved you a seat.\n[25/11/2026, 09:52:00] Alex: Made it. I’m by the front door.\n[25/11/2026, 09:53:00] Maya: Second table on the left.\n[25/11/2026, 09:54:00] Alex: Found you.",new Map(),"Demo chat","Alex");
+  show("[24/11/2026, 17:50:10] Maya: Coffee tomorrow?\n[24/11/2026, 17:51:30] Alex: Sure, how about 10?\n[24/11/2026, 17:53:00] Maya: Let’s meet at the coffee shop.\n[24/11/2026, 17:53:30] Maya: sticker omitted\n[24/11/2026, 17:54:14] Alex: Sounds good!\n[25/11/2026, 08:10:00] Maya: See you at 10!",new Map(),"Demo chat","Alex");
 };
 $("close").onclick=()=>{
   if(document.fullscreenElement=== $("reader"))document.exitFullscreen?.().catch(()=>{});
