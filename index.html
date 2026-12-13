@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101316"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Afterchat">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=13"><script defer src="app.js?v=14"></script><script defer src="polish.js?v=11"></script><link rel="stylesheet" href="studio.css?v=11"><link rel="stylesheet" href="archive-index.css?v=2"><script defer src="studio.js?v=8"></script><script defer src="vendor/gsap-3.14.2.min.js"></script><script defer src="archive-motion.js?v=1"></script><script defer src="sample-reveal.js?v=1"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
+<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=13"><script defer src="app.js?v=14"></script><script defer src="polish.js?v=11"></script><link rel="stylesheet" href="studio.css?v=11"><link rel="stylesheet" href="archive-index.css?v=1"><script defer src="studio.js?v=8"></script><script defer src="vendor/gsap-3.14.2.min.js"></script><script defer src="archive-motion.js?v=1"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
 <body class="afterchat-studio"><main><header class="site-header shell"><a class="brand" href="./" aria-label="Afterchat home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#f2c879"/><path fill="#141210" d="M18 8.8c5.7 0 10 3.8 10 8.6S23.7 26 18 26c-1.2 0-2.4-.2-3.4-.5l-5.3 2 1.2-4A7.7 7.7 0 0 1 8 17.4c0-4.8 4.3-8.6 10-8.6Z"/><path d="M12.8 17.5h10.4" fill="none" stroke="#f2c879" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="17.5" r="2.6" fill="#141210" stroke="#f2c879" stroke-width="1.6"/></svg>Afterchat</a>
 <nav aria-label="Afterchat"><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><a class="nav-open" href="#import-area">Open archive</a></header>
 <section id="welcome">
@@ -35,15 +35,6 @@
 <div class="sample-message"><span>Maya</span><p>Second table on the left.</p><time>09:53</time></div>
 <div class="sample-message self"><span>Alex</span><p>Found you.</p><time>09:54</time></div>
 </div>
-<section class="sample-export" id="sample-export" aria-label="Raw sample WhatsApp export" hidden>
-<div class="sample-export-heading"><strong>WhatsApp export</strong><span>TXT</span></div>
-<div class="sample-export-lines">
-<p><time>[24/11/2026, 17:50:10]</time> <strong>Maya:</strong> Coffee tomorrow?</p>
-<p><time>[24/11/2026, 17:51:30]</time> <strong>Alex:</strong> Sure, how about 10?</p>
-<p><time>[24/11/2026, 17:53:00]</time> <strong>Maya:</strong> Let’s meet at the coffee shop.</p>
-<p><time>[25/11/2026, 08:10:00]</time> <strong>Maya:</strong> See you at 10! I got us a table by the window.</p>
-</div>
-</section>
 <div class="sample-control sample-search" id="sample-search-bar" hidden>
 <input type="search" id="sample-search" placeholder="Find in sample chat" aria-label="Find in sample chat" autocomplete="off">
 <output id="sample-matches" aria-live="polite"></output>
@@ -53,7 +44,7 @@
 <div class="sample-control sample-dates" id="sample-date-bar" hidden>
 <span>Jump to</span><button class="sample-tool" data-sample-date="sample-nov-24" type="button">24 Nov</button><button class="sample-tool" data-sample-date="sample-nov-25" type="button">25 Nov</button>
 </div>
-<div class="sample-footer"><span id="sample-view" aria-live="polite">Read-only sample</span><div class="sample-actions"><button id="sample-reveal" type="button" aria-controls="sample-scroll" aria-expanded="false" hidden>Try sample</button><button id="demo" type="button">Open full reader</button></div></div>
+<div class="sample-footer"><span>Read-only sample</span><button id="demo" type="button">Open full reader</button></div>
 </section>
 </section>
 <section id="how" class="steps shell" aria-labelledby="steps-title">
