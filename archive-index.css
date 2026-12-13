@@ -84,7 +84,7 @@ body.afterchat-studio {
 .archive-demo button[aria-expanded=true] { color: var(--index-amber); background: var(--index-sheet); }
 .archive-demo button:disabled { opacity: .42; cursor: default; }
 .sample-scroll {
-  grid-row: 3; grid-column: 1; position: relative; height: 306px; overflow: auto;
+  grid-row: 3; position: relative; height: 306px; overflow: auto;
   scrollbar-width: thin; scrollbar-color: var(--index-line) var(--index-sheet);
   padding: 10px 19px 44px;
 }
@@ -143,47 +143,4 @@ body.afterchat-studio {
 }
 @media (prefers-reduced-motion: reduce) {
   .archive-demo :is(button,.sample-control) { animation: none; transition: none; }
-}
-
-/* Raw export and reader occupy the same place; only the covering layer moves. */
-.archive-demo .sample-export {
-  grid-row: 3; grid-column: 1; z-index: 1; min-width: 0; min-height: 0;
-  overflow: hidden; position: relative; background: var(--index-sheet);
-}
-.sample-export-heading {
-  display: flex; align-items: center; justify-content: space-between; padding: 13px 18px 10px;
-  color: var(--index-secondary); font: 500 12px/1.4 var(--index-mono);
-  border-bottom: 1px solid var(--index-line);
-}
-.sample-export-heading strong { color: var(--index-ink); font-weight: 650; }
-.sample-export-heading span { color: var(--index-amber); }
-.sample-export-lines { padding: 2px 18px 10px; }
-.afterchat-studio #welcome .sample-export-lines p {
-  max-width: none; margin: 0; padding: 12px 0;
-  border-bottom: 1px solid var(--index-soft-line);
-  color: var(--index-ink); font: 400 12px/1.55 var(--index-mono);
-  overflow-wrap: anywhere;
-}
-.sample-export-lines time { color: var(--index-secondary); }
-.sample-export-lines strong { color: var(--index-amber); font-weight: 600; }
-.sample-actions { display: flex; align-items: center; gap: 9px; }
-.archive-demo #sample-reveal {
-  color: var(--index-on-amber); background: var(--index-amber);
-  padding-inline: 12px; text-decoration: none; min-height: 42px;
-}
-.archive-demo #sample-reveal[aria-expanded=true] {
-  background: transparent; color: var(--index-amber);
-}
-.archive-demo #sample-reveal[aria-expanded=true]:hover { background: var(--index-soft-line); }
-.sample-footer { padding-block: 5px; }
-@media (max-width: 480px) {
-  .sample-export-heading, .sample-export-lines { padding-inline: 11px; }
-  .afterchat-studio #welcome .sample-export-lines p { padding-block: 9px; }
-  .sample-footer { padding-inline: 10px; }
-  .sample-actions { gap: 3px; }
-  .sample-footer button { padding-inline: 5px; }
-  .archive-demo #sample-reveal { padding-inline: 8px; }
-}
-.archive-demo[data-sample-view="raw"] .archive-demo-header button:not(#sample-reveal) {
-  display: none;
 }
