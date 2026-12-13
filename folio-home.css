@@ -1,0 +1,93 @@
+/* The folder is a visual explanation of an export, not a control. Everything is scoped to the new hero. */
+.afterchat-studio #welcome .folio-hero{
+ --folio-ink:#30231d;--folio-muted:#5d463b;--folio-surface:#f4e9df;--folio-rule:#c8ac9a;--folio-accent:#754b3b;
+ display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5.3vw,78px);align-items:center;
+ padding-block:clamp(36px,7.2vw,104px) clamp(32px,6vw,82px);
+}
+.folio-hero .folio-copy{min-width:0}
+.afterchat-studio #welcome .folio-hero h1{
+ margin:0;color:var(--folio-ink);font:620 clamp(3rem,5.8vw,5.25rem)/.99 var(--index-font);letter-spacing:-.072em;text-wrap:balance;
+}
+.afterchat-studio #welcome .folio-hero .folio-lede{
+ margin:20px 0 26px;max-width:33ch;color:var(--folio-muted);font:400 clamp(1rem,1.6vw,1.18rem)/1.56 var(--index-font);text-wrap:pretty;
+}
+.afterchat-studio .folio-hero .actions{margin:0;justify-content:flex-start}
+.afterchat-studio .folio-hero .open-file{
+ min-height:48px;padding-inline:16px 20px;border:1px solid var(--folio-accent);background:var(--folio-accent);color:#fff9f4;border-radius:7px;
+ cursor:pointer;font-size:14px;text-align:start;
+}
+.afterchat-studio .folio-hero .open-file:hover{background:#533327;border-color:#533327;color:#fff9f4}
+.afterchat-studio .folio-hero .open-file:active{transform:translateY(1px)}
+.afterchat-studio .folio-hero :is(button,input):focus-visible{outline:2px solid #533327;outline-offset:4px}
+.afterchat-studio .folio-hero .remember-box{color:var(--folio-muted);margin-top:8px;min-height:40px;cursor:pointer}
+.afterchat-studio .folio-hero .remember-box input{accent-color:var(--folio-accent)}
+.afterchat-studio #welcome .folio-hero .file-note{color:var(--folio-muted);font-size:13px;line-height:1.45;margin:0;max-width:40ch}
+.afterchat-studio .folio-hero .saved-panel{margin-top:16px;max-width:100%}
+.folio-visual{margin:0;min-width:0;color:var(--folio-muted);--spread:0px;--fanning:0deg;--lift:0px;--cover-tilt:0deg}
+.folio-plinth{
+ min-width:0;overflow:hidden;display:grid;place-items:center;isolation:isolate;position:relative;min-height:clamp(284px,37vw,504px);
+ border:1px solid var(--folio-rule);background:var(--folio-surface);perspective:1000px;
+}
+.folio-object{
+ position:relative;width:63%;max-width:364px;aspect-ratio:1.46;transform:rotateZ(-9deg) rotateX(9deg);transform-style:preserve-3d;
+ margin-top:8%;
+}
+.folio-back,.folio-cover{
+ position:absolute;inset:0;border-radius:5px 8px 8px 6px;border:1px solid #704535;
+}
+.folio-back{background:#8e5e4a;transform:translateZ(-9px);box-shadow:12px 20px 31px #5737293d}
+.folio-back::before{content:"";position:absolute;width:42%;height:16%;left:8%;top:-13%;background:#8e5e4a;border-radius:8px 12px 0 0;border:1px solid #704535;border-bottom:0}
+.folio-cover{
+ display:flex;align-items:end;justify-content:space-between;gap:8px;padding:clamp(12px,3.6vw,44px);
+ background:linear-gradient(148deg,#c89579,#ad7158 72%);
+ transform-origin:50% 100%;transform:translateZ(4px) rotateX(var(--cover-tilt));backface-visibility:hidden;
+}
+.folio-cover::after{content:"";position:absolute;inset:5px;border:1px solid #72453073;border-radius:3px 5px 5px 3px;pointer-events:none}
+.folio-crease{position:absolute;inset:12% auto 10% 5%;width:1px;background:#7045357d}
+.folio-label{display:grid;background:#f6e8d8;border:1px solid #845b48;padding:clamp(5px,1.1vw,11px) clamp(7px,1.5vw,17px);color:#382920;white-space:nowrap}
+.folio-label span{font-size:clamp(9px,1.18vw,13px)}
+.folio-label strong{font:650 clamp(13px,2.3vw,27px)/1.12 var(--index-font);letter-spacing:-.04em}
+.folio-stitch{width:min(27%,132px);height:auto;color:#4b2d21;opacity:.68;align-self:end;margin-bottom:2px}
+.folio-leaves{position:absolute;inset:0;transform:translateZ(1px);transform-style:preserve-3d}
+.folio-leaf{
+ position:absolute;inset:3% 7% 11%;display:flex;gap:8px;align-items:flex-start;background:#f8eddf;border:1px solid #987363;border-radius:4px;
+ padding:8px 11px;color:#4f392e;font:550 clamp(9px,1.16vw,13px)/1.35 var(--index-font);box-shadow:1px 2px 2px #59362419;
+}
+.folio-leaf span{font-variant-numeric:tabular-nums;color:#694839}
+.leaf-date{background:#dfbaa3;transform:translate3d(10px,calc(-23% - var(--lift) - var(--spread)),0) rotateZ(calc(8deg + var(--fanning)))}
+.leaf-search{background:#ecd0bb;transform:translate3d(1px,calc(-15% - var(--lift)),1px) rotateZ(2deg)}
+.leaf-read{transform:translate3d(-8px,calc(-8% - var(--lift) + var(--spread)),2px) rotateZ(calc(-4deg - var(--fanning)))}
+.folio-visual figcaption{
+ display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--folio-rule);padding:8px 0;
+ color:var(--folio-muted);font-size:12px;
+}
+@media(max-width:870px){
+ .afterchat-studio #welcome .folio-hero{gap:24px}
+ .afterchat-studio #welcome .folio-hero h1{font-size:clamp(2.4rem,6.6vw,4rem)}
+ .folio-desktop-break{display:none}
+}
+@media(max-width:650px){
+ .afterchat-studio #welcome .folio-hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:28px 25px}
+ .afterchat-studio #welcome .folio-hero h1{font-size:clamp(2.6rem,10.8vw,3.75rem);max-width:13ch}
+ .afterchat-studio #welcome .folio-hero .folio-lede{margin:12px 0 16px}
+ .afterchat-studio .folio-hero .remember-box{min-height:44px;margin-top:1px}
+ .folio-plinth{min-height:clamp(205px,59vw,330px)}
+ .folio-object{width:58%}
+}
+@media(prefers-reduced-motion:reduce){
+ .folio-visual{--spread:0px!important;--fanning:0deg!important;--lift:0px!important;--cover-tilt:0deg!important}
+ .afterchat-studio .folio-hero .open-file:active{transform:none}
+}
+@media(min-width:871px){
+ .afterchat-studio #welcome .folio-hero h1{font-size:clamp(3rem,5.1vw,4.4rem)}
+}
+.leaf-date{transform:translate3d(10px,calc(-29% - var(--lift) - var(--spread)),0) rotateZ(calc(8deg + var(--fanning)))}
+.leaf-search{transform:translate3d(1px,calc(-20% - var(--lift)),1px) rotateZ(2deg)}
+.leaf-read{transform:translate3d(-8px,calc(-11% - var(--lift) + var(--spread)),2px) rotateZ(calc(-4deg - var(--fanning)))}
+.folio-skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.folio-skip:focus{position:absolute;z-index:15;left:12px;top:8px;background:#fff9f4;color:#4b2e25;padding:8px 12px;outline:2px solid currentColor}
+.afterchat-studio main:has(#reader:not([hidden])) .folio-skip{display:none}
+@media(max-width:540px){
+ .afterchat-studio .site-header nav{display:flex;font-size:12px}
+ .afterchat-studio .site-header nav a{padding-inline:7px}
+}
