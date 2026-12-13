@@ -8,7 +8,7 @@ body.afterchat-studio {
  --index-amber:var(--light);--index-on-amber:#fffaf7;
 }
 .afterchat-studio:has(#reader:not([hidden])) { background:#1b211d; }
-.clay-tour .route{height:295svh;position:relative}
+.clay-tour{height:295svh;position:relative}
 .clay-tour .viewport{position:sticky;top:0;height:100svh;overflow:clip;background:var(--void);isolation:isolate;display:grid}
 .clay-tour .world{position:absolute;inset:0;perspective:690px;perspective-origin:50% 40%;pointer-events:none;overflow:clip}
 .clay-tour .camera{position:absolute;top:44%;left:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--z,0px));}
