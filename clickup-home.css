@@ -1,0 +1,66 @@
+/* Homepage only: white and graphite, with one gradient on the demo link. */
+@font-face{font-family:AfterchatJakarta;src:url(fonts/plusjakartasans.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:AfterchatInter;src:url(fonts/inter.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+.afterchat-studio:has(#welcome:not([hidden])){background:#fff}
+.afterchat-studio :is(.site-header,.studio-footer,#welcome .steps,#welcome .privacy-section,#welcome .folio-hero){font-family:AfterchatInter,system-ui,sans-serif}
+.afterchat-studio .site-header{height:60px;border-color:#e8e8e8}
+.afterchat-studio .site-header :is(.brand,nav a){color:#292d34}
+.afterchat-studio #welcome .folio-hero{
+ --folio-ink:#292d34;--folio-muted:#646464;--folio-surface:#f8f9fa;--folio-rule:#e8e8e8;--folio-accent:#292d34;
+ width:min(1160px,calc(100% - 40px));grid-template-columns:minmax(0,1fr);gap:28px;
+ padding-block:clamp(46px,7vw,92px) clamp(32px,6vw,68px);justify-items:center;
+}
+.folio-hero .folio-copy{width:min(100%,860px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.afterchat-studio #welcome .folio-hero h1{
+ max-width:16ch;margin:0;font:700 clamp(2.5rem,6.1vw,4.75rem)/1.05 AfterchatJakarta,system-ui,sans-serif;letter-spacing:-.04em;color:#292d34;
+}
+.afterchat-studio #welcome .folio-hero .folio-lede{margin:18px 0 22px;max-width:52ch;font:400 clamp(1rem,1.7vw,1.125rem)/1.45 AfterchatInter,system-ui,sans-serif}
+.afterchat-studio .folio-hero .actions{justify-content:center;gap:10px}
+.afterchat-studio .folio-hero :is(.open-file,.folio-see){
+ min-height:52px;border-radius:20px;padding:12px 20px;font:650 1rem/1.35 AfterchatInter,system-ui,sans-serif;
+ align-items:center;display:inline-flex;justify-content:center;text-decoration:none;
+}
+.afterchat-studio .folio-hero .open-file{background:#292d34;border-color:#292d34;color:#fff}
+.afterchat-studio .folio-hero .open-file:hover{background:#202020;border-color:#202020}
+.afterchat-studio .folio-hero .folio-see{
+ color:#292d34;border:2px solid transparent;
+ background:linear-gradient(#fff,#fff) padding-box,linear-gradient(263deg,#fa12e3 -35%,#7612fa 41%,#12d0fa 135%) border-box;
+}
+.afterchat-studio .folio-hero .folio-see:hover{
+ background:linear-gradient(#f3efff,#f3efff) padding-box,linear-gradient(263deg,#fa12e3 -35%,#7612fa 41%,#12d0fa 135%) border-box;
+}
+.afterchat-studio .folio-hero :is(button,input,a):focus-visible{outline:2px solid #4a2fff;outline-offset:4px}
+.afterchat-studio .folio-hero .remember-box{min-height:44px;margin-top:2px}
+.afterchat-studio #welcome .folio-hero .file-note{font-size:12px}
+.afterchat-studio .folio-hero .saved-panel{text-align:left;width:min(100%,570px)}
+.folio-visual{width:min(100%,850px)}
+.folio-plinth{min-height:clamp(230px,32vw,350px);border-radius:35px}
+.folio-object{width:44%;max-width:290px;margin-top:4%}
+.folio-back{background:#9ea7bf;border-color:#68748f;box-shadow:12px 22px 37px #1b175431}
+.folio-back::before{background:#9ea7bf;border-color:#68748f}
+.folio-cover{padding:clamp(12px,2.2vw,27px);background:#c6cede;border-color:#78839b}
+.folio-cover::after{border-color:#7c879c}
+.folio-crease{background:#8994a9}
+.folio-stitch{color:#4c5669}
+.folio-label{background:#fff;color:#292d34;border-color:#8b96ac}
+.folio-leaf{border-color:#898da2;color:#292d34;box-shadow:1px 2px 2px #1b17541a}
+.folio-leaf span{color:#494763}
+.leaf-date{background:#d5cfed}.leaf-search{background:#e6e2f4}.leaf-read{background:#f3f1f9}
+.folio-visual figcaption{margin-inline:6px}
+.afterchat-studio #welcome :is(.steps,.privacy-section){border-color:#e8e8e8}
+.afterchat-studio #welcome :is(.steps,.privacy-section) h2{
+ color:#292d34;font-family:AfterchatJakarta,system-ui,sans-serif;font-weight:650;letter-spacing:-.035em;
+}
+.afterchat-studio #welcome :is(.steps,.privacy-section) h3{color:#292d34}
+.afterchat-studio #welcome :is(.steps,.privacy-section) p{color:#646464}
+@media(max-width:650px){
+ .afterchat-studio #welcome .folio-hero{gap:20px;padding-block:36px 30px}
+ .afterchat-studio #welcome .folio-hero h1{font-size:clamp(2.31rem,10vw,3.3rem)}
+ .afterchat-studio #welcome .folio-hero .folio-lede{margin:12px 0 17px}
+ .afterchat-studio .folio-hero :is(.open-file,.folio-see){padding-inline:12px;font-size:.88rem;min-height:46px}
+ .folio-plinth{min-height:205px;border-radius:25px}.folio-object{width:58%}
+}
+@media(max-width:354px){.afterchat-studio .folio-hero .actions{gap:7px}.afterchat-studio .folio-hero :is(.open-file,.folio-see){font-size:.8rem;padding-inline:9px}}
+.afterchat-studio .site-header nav a:not(.brand){color:#292d34}
+.afterchat-studio #welcome .sample-intro h2{color:#292d34;font-family:AfterchatJakarta,system-ui,sans-serif;font-weight:650;letter-spacing:-.045em}
+.afterchat-studio #welcome .sample-intro p{color:#646464;font-family:AfterchatInter,system-ui,sans-serif}
