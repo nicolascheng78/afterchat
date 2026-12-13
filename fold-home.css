@@ -108,3 +108,13 @@ body.afterchat-studio {
   .fold-motion .fold-sticky { position: static; }
   .fold-sheet { transform: none; }
 }
+
+/* Keep the original dark-green preview visually separate from the homepage. */
+.original-reader-preview { color-scheme: dark; --sage: #b8d5ad; }
+.original-reader-preview :is(button,a):focus-visible { outline-color: #bae3ad; }
+.sample-intro .open-demo-full {
+  margin-top: 12px; background: transparent; color: var(--fold-blue);
+  border: none; padding: 8px 0; min-height: 44px; font-weight: 650;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.sample-section .original-reader-preview { width: 100%; max-width: 570px; justify-self: end; }

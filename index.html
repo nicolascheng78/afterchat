@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eeeff5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Afterchat">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=13"><script defer src="app.js?v=14"></script><script defer src="polish.js?v=11"></script><link rel="stylesheet" href="studio.css?v=11"><link rel="stylesheet" href="archive-index.css?v=2"><link rel="stylesheet" href="fold-home.css?v=1"><script defer src="fold-home.js?v=1"></script><script defer src="studio.js?v=8"></script><script defer src="vendor/gsap-3.14.2.min.js"></script><script defer src="archive-motion.js?v=1"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
+<title>Afterchat | Private chat archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=13"><script defer src="app.js?v=14"></script><script defer src="polish.js?v=11"></script><link rel="stylesheet" href="studio.css?v=11"><link rel="stylesheet" href="archive-index.css?v=2"><link rel="stylesheet" href="fold-home.css?v=2"><script defer src="fold-home.js?v=1"></script><script defer src="studio.js?v=orig-preview-1"></script><script defer src="vendor/gsap-3.14.2.min.js"></script><script defer src="archive-motion.js?v=1"></script><meta name="description" content="Open, search and remember your exported WhatsApp chats privately, on your device."></head>
 <body class="afterchat-studio"><main><header class="site-header shell"><a class="brand" href="./" aria-label="Afterchat home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#2444ca"/><path fill="#fff" d="M18 8.8c5.7 0 10 3.8 10 8.6S23.7 26 18 26c-1.2 0-2.4-.2-3.4-.5l-5.3 2 1.2-4A7.7 7.7 0 0 1 8 17.4c0-4.8 4.3-8.6 10-8.6Z"/><path d="M12.8 17.5h10.4" fill="none" stroke="#2444ca" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="17.5" r="2.6" fill="#fff" stroke="#2444ca" stroke-width="1.6"/></svg>Afterchat</a>
 <nav aria-label="Afterchat"><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><a class="nav-open" href="#import-area">Open archive</a></header>
 <section id="welcome">
@@ -30,38 +30,28 @@
   </div>
 </section>
 <section class="sample-section shell" id="sample-section" tabindex="-1" aria-labelledby="sample-section-heading">
-<div class="sample-intro"><h2 id="sample-section-heading">A chat, not a text file.</h2><p>Search for a message or jump straight to a day.</p></div>
-<section class="archive-demo" id="sample" aria-labelledby="sample-heading">
-<div class="archive-demo-header">
-<div class="demo-avatar" aria-hidden="true">M</div>
-<div class="demo-id"><h2 id="sample-heading">Maya &amp; Alex</h2><p>Sample conversation</p></div>
-<button id="sample-search-open" class="sample-tool" type="button" aria-controls="sample-search-bar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>Search</button>
-<button id="sample-date-open" class="sample-tool" type="button" aria-controls="sample-date-bar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v6m8-6v6M4 11h16"/></svg>Date</button>
+<div class="sample-intro"><h2 id="sample-section-heading">A chat, not a text file.</h2><p>Search for a message or jump straight to a day.</p><button type="button" id="demo" class="open-demo-full">Open full demo</button></div>
+<div class="hero-show original-reader-preview" aria-label="Interactive example of the Afterchat reader">
+<div class="show-halo" aria-hidden="true"></div>
+<div class="spec spec-top" aria-hidden="true"><span>01</span> THE READER</div>
+<div class="reader-mock" id="readerMock" data-preview="read" aria-hidden="true">
+  <div class="mock-glass"><span class="mock-back">‹</span><span class="mock-avatar">M</span><span class="mock-person"><b>Maya</b><small>Archived conversation</small></span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></div>
+  <div class="mock-body">
+    <span class="mock-date">November 24, 2026</span>
+    <div class="mock-msg">Coffee tomorrow?<time>5:50 PM</time></div>
+    <div class="mock-msg is-mine">Sure, how about 10?<time>5:51 PM</time></div>
+    <div class="mock-msg match-demo">Let’s meet at the <mark>coffee</mark> shop.<time>5:53 PM</time></div>
+    <div class="mock-msg is-mine">Sounds good!<time>5:54 PM</time></div>
+    <span class="mock-date day-next">November 25, 2026</span>
+    <div class="mock-msg">See you at 10!<time>8:10 AM</time></div>
+  </div>
+  <div class="mock-bottom"><span class="mock-cal"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M8 4v5m8-5v5M5 11h14"/></svg></span><span class="mock-label">Read-only archive</span><span class="mock-cal">⌄</span></div>
+  <div class="mock-search"><span>⌕</span> coffee <span class="mock-match-count">2 matches</span></div>
+  <div class="mock-wheel"><div>October <span>23</span> <span>2025</span></div><div>November <span>24</span> <span>2026</span></div><div>December <span>25</span> <span>2027</span></div></div>
 </div>
-<div class="sample-scroll" id="sample-scroll" tabindex="0" aria-label="Sample messages">
-<div class="sample-day" id="sample-nov-24"><time datetime="2026-11-24">24 Nov 2026</time></div>
-<div class="sample-message"><span>Maya</span><p>Coffee tomorrow?</p><time>17:50</time></div>
-<div class="sample-message self"><span>Alex</span><p>Sure, how about 10?</p><time>17:51</time></div>
-<div class="sample-message"><span>Maya</span><p>Let’s meet at the coffee shop.</p><time>17:53</time></div>
-<div class="sample-day" id="sample-nov-25"><time datetime="2026-11-25">25 Nov 2026</time></div>
-<div class="sample-message"><span>Maya</span><p>See you at 10! I got us a table by the window.</p><time>08:10</time></div>
-<div class="sample-message self"><span>Alex</span><p>On my way.</p><time>08:12</time></div>
-<div class="sample-message"><span>Maya</span><p>I saved you a seat.</p><time>08:15</time></div>
-<div class="sample-message self"><span>Alex</span><p>Made it. I’m by the front door.</p><time>09:52</time></div>
-<div class="sample-message"><span>Maya</span><p>Second table on the left.</p><time>09:53</time></div>
-<div class="sample-message self"><span>Alex</span><p>Found you.</p><time>09:54</time></div>
+<div class="preview-tabs" role="group" aria-label="Preview mode"><button type="button" data-preview-mode="read" aria-pressed="true">Read</button><button type="button" data-preview-mode="search" aria-pressed="false">Search</button><button type="button" data-preview-mode="jump" aria-pressed="false">Jump to date</button></div>
+<div class="spec spec-bottom" aria-hidden="true">FICTIONAL DEMO</div>
 </div>
-<div class="sample-control sample-search" id="sample-search-bar" hidden>
-<input type="search" id="sample-search" placeholder="Find in sample chat" aria-label="Find in sample chat" autocomplete="off">
-<output id="sample-matches" aria-live="polite"></output>
-<button id="sample-prev" class="sample-tool" type="button" aria-label="Previous sample match">↑</button>
-<button id="sample-next" class="sample-tool" type="button" aria-label="Next sample match">↓</button>
-</div>
-<div class="sample-control sample-dates" id="sample-date-bar" hidden>
-<span>Jump to</span><button class="sample-tool" data-sample-date="sample-nov-24" type="button">24 Nov</button><button class="sample-tool" data-sample-date="sample-nov-25" type="button">25 Nov</button>
-</div>
-<div class="sample-footer"><span>Read-only sample</span><button id="demo" type="button">Open full reader</button></div>
-</section>
 </section>
 <section id="how" class="steps shell" aria-labelledby="steps-title">
 <div class="chapter"><h2 id="steps-title">From WhatsApp to Afterchat</h2></div>
